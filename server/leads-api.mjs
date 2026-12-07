@@ -120,6 +120,36 @@ function sendJson(response, statusCode, payload) {
   response.end(JSON.stringify(payload));
 }
 
+async function sendLeadNotification(lead) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.MAIL_FROM;
+  const to = process.env.LEAD_NOTIFICATION_EMAIL;
+  if (!apiKey || !from || !to) return false;
+
+  const details = [
+    `Name: ${lead.fullName}`,
+    `Business: ${lead.companyName}`,
+    `Email: ${lead.email}`,
+    `WhatsApp: ${lead.whatsappNumber}`,
+    `Project type: ${lead.projectType}`,
+    `Services: ${lead.services.join(', ')}`,
+    `Budget: ${lead.estimatedBudget}`,
+    `Timeline: ${lead.projectTimeline}`,
+    `Description: ${lead.projectDescription}`,
+    `Problem to solve: ${lead.problemToSolve}`,
+    `Reference: ${lead.referenceUrl ?? 'Not provided'}`,
+  ].join('\n');
+
+  const result = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from, to: [to], reply_to: lead.email, subject: `New JUVO project enquiry from ${lead.fullName}`, text: details }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!result.ok) throw new Error(`Resend returned HTTP ${result.status}.`);
+  return true;
+}
+
 export function createLeadServer({ database = openLeadDatabase(), allowedOrigin = process.env.APP_ORIGIN, adminToken = process.env.ADMIN_API_TOKEN, clock = () => new Date() } = {}) {
   const rateLimits = new Map();
   const insert = database.prepare(`INSERT INTO lead_enquiries (
@@ -201,13 +231,20 @@ export function createLeadServer({ database = openLeadDatabase(), allowedOrigin 
 
     try {
       const existing = findBySubmission.get(result.value.submissionId);
-      if (existing) return sendJson(response, 200, { id: existing.id, status: existing.status, submittedAt: existing.submitted_at, duplicate: true });
+      if (existing) return sendJson(response, 200, { id: existing.id, status: existing.status, submittedAt: existing.submitted_at, duplicate: true, emailSent: false });
 
       const id = randomUUID();
       const submittedAt = clock().toISOString();
       const lead = result.value;
       insert.run(id, lead.submissionId, lead.fullName, lead.companyName, lead.email, lead.whatsappNumber, lead.projectType, JSON.stringify(lead.services), lead.estimatedBudget, lead.projectTimeline, lead.projectDescription, lead.problemToSolve, lead.referenceUrl, submittedAt);
-      return sendJson(response, 201, { id, status: 'new', submittedAt });
+      let emailSent = false;
+      try {
+        emailSent = await sendLeadNotification(lead);
+        if (!emailSent) console.warn('Lead notification not sent: configure RESEND_API_KEY, MAIL_FROM and LEAD_NOTIFICATION_EMAIL.');
+      } catch (error) {
+        console.error('Lead notification failed:', error.message);
+      }
+      return sendJson(response, 201, { id, status: 'new', submittedAt, emailSent });
     } catch {
       return sendJson(response, 500, { error: 'We could not save your enquiry. Please try again.' });
     }

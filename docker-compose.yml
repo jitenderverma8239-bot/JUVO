@@ -10,4 +10,28 @@ services:
     ports:
       - "8080:80"
 
+    depends_on:
+      - api
+
     restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+
+    environment:
+      PORT: 3000
+      LEADS_DB_PATH: /app/data/leads.sqlite
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      LEAD_NOTIFICATION_EMAIL: ${LEAD_NOTIFICATION_EMAIL:-Jitenderverma8239@gmail.com}
+
+    volumes:
+      - lead-data:/app/data
+
+    restart: unless-stopped
+
+volumes:
+  lead-data:

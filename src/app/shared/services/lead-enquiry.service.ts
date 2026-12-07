@@ -23,6 +23,7 @@ export interface LeadSubmissionResponse {
   status: 'new';
   submittedAt: string;
   duplicate?: boolean;
+  emailSent: boolean;
 }
 
 @Injectable({ providedIn: 'root' })

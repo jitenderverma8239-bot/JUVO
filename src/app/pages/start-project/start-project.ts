@@ -20,6 +20,14 @@ function atLeastOneService(control: AbstractControl<string[]>): ValidationErrors
   return control.value.length ? null : { required: true };
 }
 
+function createSubmissionId(): string {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
+    const random = Math.floor(Math.random() * 16);
+    return (character === 'x' ? random : (random & 0x3) | 0x8).toString(16);
+  });
+}
+
 @Component({
   selector: 'app-start-project',
   imports: [ReactiveFormsModule, RouterLink],
@@ -55,7 +63,9 @@ export class StartProject {
   isSubmitting = false;
   submitted = false;
   submitError = '';
-  private readonly submissionId = crypto.randomUUID();
+  stepError = '';
+  emailNotificationSent = false;
+  private readonly submissionId = createSubmissionId();
 
   readonly stepFields: string[][] = [
     ['fullName', 'companyName', 'email', 'whatsappNumber'],
@@ -67,13 +77,18 @@ export class StartProject {
   nextStep(): void {
     const fields = this.stepFields[this.currentStep];
     fields.forEach((field) => this.form.get(field)?.markAsTouched());
-    if (fields.some((field) => this.form.get(field)?.invalid)) return;
+    if (fields.some((field) => this.form.get(field)?.invalid)) {
+      this.stepError = 'Please complete the highlighted required details to continue.';
+      return;
+    }
+    this.stepError = '';
     this.submitError = '';
     this.currentStep = Math.min(this.currentStep + 1, this.stepTitles.length - 1);
   }
 
   previousStep(): void {
     this.submitError = '';
+    this.stepError = '';
     this.currentStep = Math.max(0, this.currentStep - 1);
   }
 
@@ -99,15 +114,17 @@ export class StartProject {
     if (this.form.invalid) {
       const firstInvalidStep = this.stepFields.findIndex((fields) => fields.some((field) => this.form.get(field)?.invalid));
       this.currentStep = firstInvalidStep < 0 ? this.stepTitles.length - 1 : firstInvalidStep;
+      this.stepError = 'Please complete the highlighted required details before submitting.';
       return;
     }
+    this.stepError = '';
 
     const value = this.form.getRawValue();
     const enquiry: LeadEnquiry = { ...value, submissionId: this.submissionId };
     this.submitError = '';
     this.isSubmitting = true;
     this.enquiries.submit(enquiry).pipe(finalize(() => { this.isSubmitting = false; })).subscribe({
-      next: () => { this.submitted = true; },
+      next: (result) => { this.emailNotificationSent = result.emailSent; this.submitted = true; },
       error: () => { this.submitError = 'We could not save your enquiry just now. Please try again in a moment, or email us if the problem continues.'; },
     });
   }

@@ -37,7 +37,11 @@
             <span class="lead-success-mark" aria-hidden="true">✓</span>
             <p class="lead-step-kicker">Enquiry received</p>
             <h2>Thanks for starting<br>the conversation.</h2>
-            <p>Your project details have been saved. The JUVO team will get in touch using the contact information you shared.</p>
+            @if (emailNotificationSent) {
+              <p>Your project details have been saved and emailed to the JUVO team. We’ll get in touch using the contact information you shared.</p>
+            } @else {
+              <p>Your project details have been saved. Email notifications are not configured yet, so please email us directly if you need a quick reply.</p>
+            }
             <a class="lead-primary-button" [href]="whatsapp.chatUrl('Hi JUVO, I just submitted a project enquiry through your website. I’d like to chat about the next steps.')" target="_blank" rel="noopener noreferrer">Chat with JUVO on WhatsApp <span aria-hidden="true">↗</span></a>
           </section>
         } @else {
@@ -45,6 +49,7 @@
             <div><p class="lead-step-kicker">Step {{ currentStep + 1 }} <span>/ 04</span></p><h2>{{ stepTitles[currentStep] }}</h2></div>
             <span class="lead-time-note">~ 3 minutes</span>
           </div>
+          @if (stepError) { <p class="lead-submit-error" role="alert">{{ stepError }}</p> }
           <ol class="lead-stepper" aria-label="Project enquiry progress">
             @for (title of stepTitles; track title; let index = $index) {
               <li [class.is-current]="currentStep === index" [class.is-complete]="currentStep > index" [attr.aria-current]="currentStep === index ? 'step' : null">

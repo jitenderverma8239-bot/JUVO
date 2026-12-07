@@ -8,7 +8,7 @@ import { WhatsAppService } from '../../shared/services/whatsapp.service';
 })
 export class Contact {
   readonly emailUrl =
-    'mailto:Jitenderverma8239@gmail.com?subject=' +
+    'https://mail.google.com/mail/?view=cm&fs=1&to=Jitenderverma8239%40gmail.com&su=' +
     encodeURIComponent('Project enquiry') +
     '&body=' +
     encodeURIComponent(
