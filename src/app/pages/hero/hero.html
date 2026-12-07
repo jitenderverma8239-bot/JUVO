@@ -1,75 +1,30 @@
-<main id="home" class="scroll-mt-20 bg-[#050a2d] text-white">
-  <section class="relative isolate min-h-[calc(100svh-4rem)] overflow-hidden">
-    <div
-      class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_14%_16%,rgba(91,68,255,0.38),transparent_30rem),radial-gradient(circle_at_88%_75%,rgba(18,130,255,0.26),transparent_31rem)]">
-    </div>
-    <div class="absolute inset-x-0 top-0 -z-10  bg-linear-to-r from-transparent via-violet-400/70 to-transparent">
-    </div>
-
-    <div
-      class="mx-auto grid w-full min-w-0 max-w-7xl items-center gap-7 px-4 pt-8 pb-0 sm:gap-9 sm:px-6 sm:pt-12 sm:pb-0 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:px-8 lg:pt-10 lg:pb-0">
-      <div class="relative mx-auto w-full min-w-0 max-w-[18rem] sm:max-w-sm lg:mx-0 lg:max-w-none">
-        <div class="absolute -inset-5 -z-10 rounded-[2.5rem] bg-violet-500/20 blur-3xl"></div>
-        <div class="relative aspect-3/4 lg:aspect-auto lg:h-[min(84vh,38rem)]">
-          <img src="/images/hero.webp" width="423" height="590" fetchpriority="high" decoding="async" alt="Designer wearing a futuristic blue visor"
-            class="h-full w-full object-contain object-center" />
-        </div>
-
+<main id="home" class="site-hero">
+  <div class="hero-grid page-shell">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> Independent digital studio · India & everywhere</p>
+      <h1>We make the web work <span>harder.</span></h1>
+      <p class="hero-intro">JUVO is an independent web design and development studio in India. We build business websites, online stores and landing pages for brands ready to grow.</p>
+      <div class="hero-actions">
+        <a routerLink="/start-a-project" class="button button-dark">Start a project <span aria-hidden="true">↗</span></a>
+        <a href="#work" class="text-link">Explore our work <span aria-hidden="true">↓</span></a>
       </div>
-
-      <div class="min-w-0 max-w-2xl lg:mt-0">
-        <p
-          class="inline-flex items-center gap-2 rounded-full border border-violet-300/25 bg-violet-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-100">
-          <span class="h-1.5 w-1.5 rounded-full bg-blue-300 shadow-[0_0_12px_3px_rgba(147,197,253,0.65)]"></span>
-          Digital product studio
-        </p>
-        <h1 class="mt-5 text-[clamp(1.9rem,7.5vw,3rem)] font-semibold leading-[1.07] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
-          BUILDING
-          <span class="ml-2 bg-linear-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
-            DIGITAL
-          </span>
-
-          <br />
-
-          <span class="inline-block rounded-2xl tracking-tight bg-blue-800 px-3 -py-1 text-white">
-            PRODUCTS
-          </span>
-          <span class="ml-2">THAT</span>
-
-          <br />
-
-          MAKE AN IMPACT.
-        </h1>
-        <p class="mt-7 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8 xl:text-xl">
-          We turn ambitious ideas into considered digital products—clear in purpose, effortless to use, and impossible
-          to ignore.
-        </p>
-
-        <div class="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-          <a href="#contact"
-            class="group inline-flex w-fit max-w-full items-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-blue-500 px-5 py-3.5 text-sm font-semibold text-white shadow-xl shadow-blue-950/50 transition duration-300 hover:-translate-y-0.5 hover:from-violet-400 hover:to-blue-400 hover:shadow-blue-500/25 sm:px-6">
-            Start a project <span class="text-base transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </a>
-          <a href="#work"
-            class="w-fit max-w-full rounded-full border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition duration-300 hover:border-white/35 hover:bg-white/10 sm:px-6">Explore
-            our work</a>
-        </div>
-
-        <div class="mt-6 grid w-full max-w-xl min-w-0 grid-cols-3 border-t border-white/10 pt-7">
-          <div>
-            <p class="text-2xl font-semibold text-white">01</p>
-            <p class="mt-1 text-[10px] uppercase tracking-[0.08em] text-slate-400 sm:text-xs sm:tracking-[0.12em]">Strategy</p>
+      <div class="hero-proof"><span class="proof-mark" aria-hidden="true">✳</span><p>Small team. Senior craft.<br><strong>Built around your goals.</strong></p></div>
+    </div>
+    <div class="hero-visual">
+      <div class="website-showcase" role="img" aria-label="A responsive website concept for a creative workspace, shown in a browser preview">
+        <div class="showcase-browser" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-address">northstar.studio · concept</span><span class="browser-arrow">↗</span></div>
+        <div class="showcase-site" aria-hidden="true">
+          <div class="showcase-nav"><strong>NORTH<span> / STUDIO</span></strong><div><span>Spaces</span><span>Our story</span><span>Journal</span></div><b>VISIT US <span>↗</span></b></div>
+          <div class="showcase-page">
+            <div class="showcase-copy"><span class="showcase-kicker">A PLACE TO THINK DIFFERENTLY</span><h2>Room for<br>what’s next.</h2><p>Thoughtful spaces for teams to meet, make and move forward.</p><span class="showcase-link">Explore the space <b>↗</b></span></div>
+            <div class="showcase-photo"><img src="/images/smart.webp" width="1600" height="1067" fetchpriority="high" decoding="async" alt="" /></div>
           </div>
-          <div class="min-w-0 border-x border-white/10 px-2 sm:px-5">
-            <p class="text-2xl font-semibold text-white">02</p>
-            <p class="mt-1 text-[10px] uppercase tracking-[0.1em] text-slate-400 sm:text-xs sm:tracking-[0.12em]">Experience</p>
-          </div>
-          <div class="min-w-0 pl-2 sm:pl-5">
-            <p class="text-2xl font-semibold text-white">03</p>
-            <p class="mt-1 text-[10px] uppercase tracking-[0.08em] text-slate-400 sm:text-xs sm:tracking-[0.12em]">Technology</p>
-          </div>
+          <div class="showcase-footer"><span>WORK, WITH MORE ROOM TO GROW</span><span>INDEPENDENTLY MINDED · OPEN TO ALL</span></div>
         </div>
       </div>
+      <div class="showcase-float" aria-hidden="true"><span>CONCEPT / 01 · DIGITAL EXPERIENCE</span><strong>Designed around<br>real people.</strong></div>
+      <span class="hero-stamp" aria-hidden="true">JUVO<br><span>WEB STUDIO</span></span>
     </div>
-  </section>
+  </div>
+  <div class="hero-bottom page-shell"><span>Thoughtful by design. Built to perform.</span><a href="#services">Scroll to explore <span aria-hidden="true">↓</span></a></div>
 </main>

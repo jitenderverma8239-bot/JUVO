@@ -1,0 +1,151 @@
+<main class="lead-page">
+  <section class="lead-hero">
+    <div class="lead-shell lead-hero-grid">
+      <div class="lead-hero-copy">
+        <p class="lead-eyebrow"><span></span> Independent digital studio · India & everywhere</p>
+        <h1>Let’s build<br>something <em>great</em><br>together.</h1>
+        <p class="lead-hero-description">Have an idea for your business? Let’s turn it into a powerful digital experience. Tell us about your project and our team will get in touch.</p>
+        <a href="#project-enquiry" class="lead-primary-button">Start your project <span aria-hidden="true">↘</span></a>
+        <p class="lead-response-note"><span aria-hidden="true">✳</span> A thoughtful first conversation. No pressure, no hard sell.</p>
+      </div>
+      <aside class="lead-hero-aside" aria-label="JUVO services">
+        <span class="lead-aside-kicker">Good ideas deserve<br>a considered start.</span>
+        <div class="lead-service-tags">
+          <span>Website Development</span>
+          <span>E-commerce Development</span>
+          <span>UI/UX Design</span>
+          <span>Custom Web Applications</span>
+        </div>
+        <a routerLink="/services">Explore our services <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="project-enquiry" class="lead-form-section">
+    <div class="lead-shell lead-form-layout">
+      <div class="lead-form-intro">
+        <p class="lead-eyebrow"><span></span> The first step</p>
+        <h2>Tell us what<br>you have in mind.</h2>
+        <p>A few details help us make the first conversation useful. This takes about three minutes.</p>
+        <div class="lead-form-side-note"><span>01—04</span><p>Your details stay attached to your project enquiry so we can follow up with context.</p></div>
+        <a routerLink="/pricing" class="lead-inline-link">See website packages from ₹2,999 <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="lead-form-card">
+        @if (submitted) {
+          <section class="lead-success" role="status" aria-live="polite">
+            <span class="lead-success-mark" aria-hidden="true">✓</span>
+            <p class="lead-step-kicker">Enquiry received</p>
+            <h2>Thanks for starting<br>the conversation.</h2>
+            <p>Your project details have been saved. The JUVO team will get in touch using the contact information you shared.</p>
+            <a class="lead-primary-button" [href]="whatsapp.chatUrl('Hi JUVO, I just submitted a project enquiry through your website. I’d like to chat about the next steps.')" target="_blank" rel="noopener noreferrer">Chat with JUVO on WhatsApp <span aria-hidden="true">↗</span></a>
+          </section>
+        } @else {
+          <div class="lead-card-heading">
+            <div><p class="lead-step-kicker">Step {{ currentStep + 1 }} <span>/ 04</span></p><h2>{{ stepTitles[currentStep] }}</h2></div>
+            <span class="lead-time-note">~ 3 minutes</span>
+          </div>
+          <ol class="lead-stepper" aria-label="Project enquiry progress">
+            @for (title of stepTitles; track title; let index = $index) {
+              <li [class.is-current]="currentStep === index" [class.is-complete]="currentStep > index" [attr.aria-current]="currentStep === index ? 'step' : null">
+                <span>{{ currentStep > index ? '✓' : '0' + (index + 1) }}</span><small>{{ title }}</small>
+              </li>
+            }
+          </ol>
+
+          <form [formGroup]="form" (ngSubmit)="submitProject()" novalidate>
+            @if (currentStep === 0) {
+              <div class="lead-fields-grid">
+                <label class="lead-field" for="lead-full-name">Full name <span>*</span><input id="lead-full-name" type="text" autocomplete="name" formControlName="fullName" placeholder="Your name" [class.invalid]="fieldInvalid('fullName')" [attr.aria-invalid]="fieldInvalid('fullName')"><small class="lead-field-error">{{ fieldInvalid('fullName') ? 'Please enter your name.' : '' }}</small></label>
+                <label class="lead-field" for="lead-company">Business / company name <span>*</span><input id="lead-company" type="text" autocomplete="organization" formControlName="companyName" placeholder="Your business" [class.invalid]="fieldInvalid('companyName')" [attr.aria-invalid]="fieldInvalid('companyName')"><small class="lead-field-error">{{ fieldInvalid('companyName') ? 'Please enter your business name.' : '' }}</small></label>
+                <label class="lead-field" for="lead-email">Email address <span>*</span><input id="lead-email" type="email" autocomplete="email" formControlName="email" placeholder="you@company.com" [class.invalid]="fieldInvalid('email')" [attr.aria-invalid]="fieldInvalid('email')"><small class="lead-field-error">{{ fieldInvalid('email') ? (form.controls.email.hasError('email') ? 'Enter a valid email address.' : 'Please enter your email address.') : '' }}</small></label>
+                <label class="lead-field" for="lead-whatsapp">WhatsApp number <span>*</span><input id="lead-whatsapp" type="tel" autocomplete="tel" formControlName="whatsappNumber" placeholder="+91 98765 43210" [class.invalid]="fieldInvalid('whatsappNumber')" [attr.aria-invalid]="fieldInvalid('whatsappNumber')"><small class="lead-field-error">{{ fieldInvalid('whatsappNumber') ? 'Enter a valid phone number with country code.' : '' }}</small></label>
+              </div>
+            }
+
+            @if (currentStep === 1) {
+              <div class="lead-field-block">
+                <label class="lead-field" for="lead-project-type">What are you looking to build? <span>*</span>
+                  <select id="lead-project-type" formControlName="projectType" [class.invalid]="fieldInvalid('projectType')" [attr.aria-invalid]="fieldInvalid('projectType')"><option value="" disabled>Select a project type</option>@for (type of projectTypes; track type) { <option [value]="type">{{ type }}</option> }</select>
+                  <small class="lead-field-error">{{ fieldInvalid('projectType') ? 'Choose the closest project type.' : '' }}</small>
+                </label>
+                <fieldset class="lead-service-fieldset">
+                  <legend>What services do you need? <span>*</span><small>Choose all that apply.</small></legend>
+                  <div class="lead-service-options">@for (service of services; track service) { <label class="lead-check-option" [class.selected]="isServiceSelected(service)"><input type="checkbox" [checked]="isServiceSelected(service)" (change)="toggleService(service, $any($event.target).checked)"><span>{{ service }}</span><span class="lead-check-mark" aria-hidden="true">✓</span></label> }</div>
+                  @if (fieldInvalid('services')) { <small class="lead-field-error">Choose at least one service.</small> }
+                </fieldset>
+              </div>
+            }
+
+            @if (currentStep === 2) {
+              <div class="lead-fields-grid">
+                <label class="lead-field" for="lead-budget">Estimated budget <span>*</span><select id="lead-budget" formControlName="estimatedBudget" [class.invalid]="fieldInvalid('estimatedBudget')" [attr.aria-invalid]="fieldInvalid('estimatedBudget')"><option value="" disabled>Choose a budget range</option>@for (budget of budgets; track budget) { <option [value]="budget">{{ budget }}</option> }</select><small class="lead-field-error">{{ fieldInvalid('estimatedBudget') ? 'Choose an estimated budget.' : '' }}</small></label>
+                <label class="lead-field" for="lead-timeline">Project timeline <span>*</span><select id="lead-timeline" formControlName="projectTimeline" [class.invalid]="fieldInvalid('projectTimeline')" [attr.aria-invalid]="fieldInvalid('projectTimeline')"><option value="" disabled>Choose a timeline</option>@for (timeline of timelines; track timeline) { <option [value]="timeline">{{ timeline }}</option> }</select><small class="lead-field-error">{{ fieldInvalid('projectTimeline') ? 'Choose a project timeline.' : '' }}</small></label>
+                <p class="lead-budget-note"><span aria-hidden="true">✳</span> Still figuring out the budget? Choose “Just Exploring” for timing and tell us what you know so far.</p>
+              </div>
+            }
+
+            @if (currentStep === 3) {
+              <div class="lead-field-block">
+                <label class="lead-field" for="lead-description">Tell us about your project <span>*</span><textarea id="lead-description" rows="3" maxlength="3000" formControlName="projectDescription" placeholder="What are you hoping to create? A few sentences is a great start." [class.invalid]="fieldInvalid('projectDescription')" [attr.aria-invalid]="fieldInvalid('projectDescription')"></textarea><small class="lead-field-error">{{ fieldInvalid('projectDescription') ? (form.controls.projectDescription.hasError('minlength') ? 'Please add a little more detail (at least 20 characters).' : 'Please tell us about your project.') : '' }}</small></label>
+                <label class="lead-field" for="lead-problem">What problem are you trying to solve? <span>*</span><textarea id="lead-problem" rows="3" maxlength="2000" formControlName="problemToSolve" placeholder="What should be easier or better for your customers?" [class.invalid]="fieldInvalid('problemToSolve')" [attr.aria-invalid]="fieldInvalid('problemToSolve')"></textarea><small class="lead-field-error">{{ fieldInvalid('problemToSolve') ? (form.controls.problemToSolve.hasError('minlength') ? 'Please add a little more detail (at least 15 characters).' : 'Tell us what you want to improve.') : '' }}</small></label>
+                <label class="lead-field" for="lead-reference">Reference website <small>(optional)</small><input id="lead-reference" type="url" inputmode="url" formControlName="referenceUrl" placeholder="https://example.com" [class.invalid]="fieldInvalid('referenceUrl')" [attr.aria-invalid]="fieldInvalid('referenceUrl')"><small class="lead-field-error">{{ fieldInvalid('referenceUrl') ? 'Enter a full website URL starting with https://.' : '' }}</small></label>
+                <label class="lead-consent"><input type="checkbox" formControlName="consentToContact"><span>I agree JUVO may use these details to respond to this project enquiry. <b>*</b></span></label>
+                @if (fieldInvalid('consentToContact')) { <small class="lead-field-error">Please agree before submitting your enquiry.</small> }
+              </div>
+            }
+
+            @if (submitError) { <p class="lead-submit-error" role="alert">{{ submitError }}</p> }
+            <div class="lead-form-actions">
+              @if (currentStep > 0) { <button type="button" class="lead-back-button" (click)="previousStep()" [disabled]="isSubmitting"><span aria-hidden="true">←</span> Previous</button> }
+              @if (currentStep < 3) { <button type="button" class="lead-next-button" (click)="nextStep()">Continue <span aria-hidden="true">→</span></button> }
+              @if (currentStep === 3) { <button type="submit" class="lead-next-button" [disabled]="isSubmitting">{{ isSubmitting ? 'Submitting…' : 'Submit project' }} <span aria-hidden="true">{{ isSubmitting ? '◌' : '↗' }}</span></button> }
+            </div>
+            <p class="lead-secure-note"><span aria-hidden="true">⌑</span> Your enquiry is sent securely and saved only when submitted successfully.</p>
+          </form>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="lead-why-section">
+    <div class="lead-shell">
+      <div class="lead-section-heading"><p class="lead-eyebrow"><span></span> Why work with JUVO?</p><h2>Good work starts<br>with <em>good people.</em></h2><p>Thoughtful partnership, clear decisions and digital work made to serve real business goals.</p></div>
+      <div class="lead-why-grid">
+        <article><span>01</span><h3>Modern design</h3><p>A distinct, considered visual identity built around your audience.</p></article>
+        <article><span>02</span><h3>Responsive development</h3><p>Careful layouts that work well across phones, tablets and desktops.</p></article>
+        <article><span>03</span><h3>Business-focused</h3><p>Design and technology choices tied to what your business needs.</p></article>
+        <article><span>04</span><h3>Transparent communication</h3><p>Clear scope, useful updates and honest conversations throughout.</p></article>
+        <article><span>05</span><h3>Reliable support</h3><p>Help and maintenance options shaped around the project you need.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lead-process-section">
+    <div class="lead-shell">
+      <div class="lead-section-heading"><p class="lead-eyebrow"><span></span> Our process</p><h2>From first thought<br>to <em>launch day.</em></h2></div>
+      <ol class="lead-process-list">
+        <li><span>01</span><div><h3>Share your idea</h3><p>Tell us what you want to make and what matters to your business.</p></div></li>
+        <li><span>02</span><div><h3>Project discussion</h3><p>We ask the right questions and understand the opportunity.</p></div></li>
+        <li><span>03</span><div><h3>Planning & design</h3><p>Agree the scope, direction, timeline and investment together.</p></div></li>
+        <li><span>04</span><div><h3>Development</h3><p>Build, share progress and refine the details with you.</p></div></li>
+        <li><span>05</span><div><h3>Testing & launch</h3><p>Check the experience, launch with care and plan what comes next.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lead-faq-section">
+    <div class="lead-shell lead-faq-layout">
+      <div class="lead-section-heading"><p class="lead-eyebrow"><span></span> Frequently asked</p><h2>A few things<br>you may <em>wonder.</em></h2><a routerLink="/services" class="lead-inline-link">Explore all services <span aria-hidden="true">↗</span></a></div>
+      <div class="lead-faq-list">
+        <details><summary>How do I start a project?<span aria-hidden="true">+</span></summary><p>Share your details and a little about the project in the form above. We’ll follow up to understand your goals and discuss a suitable next step.</p></details>
+        <details><summary>What is the estimated development cost?<span aria-hidden="true">+</span></summary><p>Website packages start at ₹2,999. The final quote depends on the features and scope you need. <a routerLink="/pricing">Compare packages</a> or ask for a custom quotation.</p></details>
+        <details><summary>How long does a website take?<span aria-hidden="true">+</span></summary><p>Timing depends on the project size, content readiness and integrations. We’ll suggest a realistic timeline after learning what you need.</p></details>
+        <details><summary>Can you redesign an existing website?<span aria-hidden="true">+</span></summary><p>Yes. Choose Website Redesign in the project form and share what you would like to improve.</p></details>
+        <details><summary>Do you provide ongoing support?<span aria-hidden="true">+</span></summary><p>Support and maintenance can be scoped to your project. Tell us what kind of help you’ll need after launch.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="lead-bottom-cta"><div class="lead-shell"><p>Have a project in mind?</p><h2>Let’s make it <em>happen.</em></h2><a href="#project-enquiry" class="lead-primary-button">Start your project <span aria-hidden="true">↗</span></a></div></section>
+</main>

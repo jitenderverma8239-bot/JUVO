@@ -3,6 +3,7 @@
 # Compiled output
 /dist
 /tmp
+/data/*.sqlite*
 /out-tsc
 /bazel-out
 

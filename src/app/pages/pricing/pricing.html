@@ -1,0 +1,50 @@
+<main class="pricing-page">
+  <section class="pricing-hero">
+    <div class="page-shell pricing-hero-inner">
+      <p class="eyebrow"><span class="status-dot"></span> Clear pricing, thoughtful work</p>
+      <h1>A good website<br><span>starts right here.</span></h1>
+      <div class="pricing-hero-bottom"><p>Choose a starting point that fits your goals. Every package gets JUVO’s close attention to design, detail and the people who will use it.</p><a class="text-link" href="#packages">Compare packages <span aria-hidden="true">↓</span></a></div>
+      <div class="pricing-trust"><span>One-time project pricing</span><span class="trust-divider" aria-hidden="true"></span><span>Built for mobile from day one</span><span class="trust-divider" aria-hidden="true"></span><span>Clear scope before we start</span></div>
+    </div>
+  </section>
+
+  <section id="packages" class="pricing-plans-section section-pad">
+    <div class="page-shell">
+      <div class="pricing-section-heading"><div><p class="eyebrow">Pick your starting point</p><h2>Three ways to get moving.</h2></div><p>Thoughtful essentials, with room to grow as your business does.</p></div>
+      <div class="pricing-card-grid">
+        @for (plan of plans; track plan.name) {
+          <article class="pricing-card" [class.pricing-card-recommended]="plan.recommended">
+            @if (plan.recommended) { <div class="recommended-ribbon">JUVO’S RECOMMENDED</div> }
+            <div class="pricing-card-heading"><div><span class="pricing-plan-label">{{ plan.name }}</span><p>{{ plan.description }}</p></div><span class="pricing-card-mark" aria-hidden="true">{{ plan.recommended ? '✳' : '↗' }}</span></div>
+            <div class="pricing-amount"><span class="pricing-starts">Package price</span><p>{{ plan.price }}<span> INR</span></p><span class="pricing-plan-note">{{ plan.note }}</span></div>
+            <a class="pricing-cta" [class.pricing-cta-featured]="plan.recommended" [href]="whatsapp.chatUrl('Hi JUVO, I’d like to enquire about the ' + plan.name + ' package at ' + plan.price + '. Please share the next steps.')" target="_blank" rel="noopener noreferrer">Get started <span aria-hidden="true">↗</span></a>
+            <div class="pricing-includes"><span class="includes-label">What’s included</span><ul>@for (feature of plan.features; track feature) { <li><span aria-hidden="true">✓</span>{{ feature }}</li> }</ul></div>
+          </article>
+        }
+      </div>
+      <p class="pricing-disclaimer">Each package is priced for the scope listed. Any additional requirements will be agreed before work begins. Domain, hosting and other third-party fees are separate.</p>
+    </div>
+  </section>
+
+  <section class="comparison-section section-pad">
+    <div class="page-shell">
+      <div class="pricing-section-heading"><div><p class="eyebrow">At a glance</p><h2>Compare the details.</h2></div><p>Not sure which package fits? This quick overview can help you choose.</p></div>
+      <div class="comparison-scroll" role="region" aria-label="Pricing package comparison" tabindex="0">
+        <table class="comparison-table">
+          <thead><tr><th scope="col">Included</th><th scope="col">Starter</th><th scope="col" class="comparison-recommended">Business <span>Recommended</span></th><th scope="col">Ecommerce</th></tr></thead>
+          <tbody>@for (row of comparison; track row.feature) { <tr><th scope="row">{{ row.feature }}</th><td>{{ row.starter }}</td><td>{{ row.business }}</td><td>{{ row.ecommerce }}</td></tr> }</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-faq-section section-pad">
+    <div class="page-shell pricing-faq-grid"><div><p class="eyebrow">A few helpful answers</p><h2>Before we<br>get started.</h2><p>Still have a question? Send us a note and we’ll get back to you.</p><a class="text-link" [href]="whatsapp.chatUrl('Hi JUVO, I have a question about your website pricing.')" target="_blank" rel="noopener noreferrer">Ask JUVO <span aria-hidden="true">↗</span></a></div>
+      <div class="faq-list">@for (faq of faqs; track faq.question) { <details class="faq-item"><summary>{{ faq.question }}<span aria-hidden="true">+</span></summary><p>{{ faq.answer }}</p></details> }</div>
+    </div>
+  </section>
+
+  <section class="custom-quote-section">
+    <div class="page-shell custom-quote-card"><div><p class="eyebrow">Have something different in mind?</p><h2>Let’s make a plan<br>that fits.</h2><p>Tell us what you’re building. We’ll put together a clear custom quotation around your goals and scope.</p></div><a class="custom-quote-cta" [href]="whatsapp.chatUrl('Hi JUVO, I’d like a custom quotation for a website project. Here is what I’m looking for:')" target="_blank" rel="noopener noreferrer">Request a custom quote <span aria-hidden="true">↗</span></a></div>
+  </section>
+</main>

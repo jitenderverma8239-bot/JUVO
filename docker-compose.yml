@@ -1,0 +1,13 @@
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: juvo-website
+
+    ports:
+      - "8080:80"
+
+    restart: unless-stopped

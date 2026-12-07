@@ -1,0 +1,67 @@
+<main class="storefront" id="top">
+  <section class="fashion-hero page-shell">
+    <div class="fashion-hero-copy">
+      <p class="collection-kicker"><span></span> A new season, a softer story</p>
+      <h1>Wear the<br><em>feeling.</em></h1>
+      <p>Thoughtfully chosen Indian and contemporary pieces for the way you want to feel in them.</p>
+      <div class="hero-shop-actions"><a class="shop-button" href="#collection">Discover the collection <span aria-hidden="true">↗</span></a><a class="hero-text-link" href="#story">A little about us <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-signoff"><span class="signoff-flower" aria-hidden="true">✳</span><span>Made for your<br>everyday becoming.</span></div>
+    </div>
+    <div class="fashion-hero-image"><img src="/images/pehnawa/hero-collection.webp" alt="PEHNAWA seasonal collection, styled in warm natural light" fetchpriority="high"/><span class="hero-image-note">THE NEW<br>INDIAN EDIT</span><span class="hero-image-caption">01 — A little tradition, a little today.</span></div>
+  </section>
+
+  <section class="category-feature page-shell" aria-label="Shop by collection">
+    <a class="category-feature-card ethnic-feature" id="ethnic" href="#collection" (click)="setCategory('Ethnic')"><img src="/images/pehnawa/chikankari-ivory.webp" alt="Ivory embroidered ethnic set" loading="lazy"/><span class="category-feature-content"><span>01 / ROOTED IN RITUAL</span><strong>Ethnic, reimagined</strong><span class="category-explore">Explore the edit ↗</span></span></a>
+    <a class="category-feature-card western-feature" id="western" href="#collection" (click)="setCategory('Western')"><img src="/images/pehnawa/linen-coord.webp" alt="Relaxed contemporary linen co-ord" loading="lazy"/><span class="category-feature-content"><span>02 / MADE FOR NOW</span><strong>Modern wardrobe</strong><span class="category-explore">Find your fit ↗</span></span></a>
+  </section>
+
+  <section class="collection-section" id="collection">
+    <div class="page-shell">
+      <div class="collection-heading"><div><p class="collection-kicker">CURATED WITH CARE · 2026</p><h2>Pieces to <em>keep close.</em></h2><p class="collection-intro">Considered fabrics, thoughtful details and room to make each piece your own.</p></div><a class="collection-whatsapp" [href]="whatsapp.chatUrl('Namaste PEHNAWA, please help me explore the latest collection.')" target="_blank" rel="noopener noreferrer">Need a little help? <span>Ask us on WhatsApp ↗</span></a></div>
+      <div class="collection-controls"><div class="category-tabs" role="group" aria-label="Filter products by category"><button type="button" [class.selected]="category === 'All'" (click)="category = 'All'">All pieces <span>06</span></button><button type="button" [class.selected]="category === 'Ethnic'" (click)="category = 'Ethnic'">Ethnic <span>03</span></button><button type="button" [class.selected]="category === 'Western'" (click)="category = 'Western'">Western <span>03</span></button></div><span class="result-count">{{ visibleProducts.length }} considered pieces</span></div>
+      <div class="product-grid">
+        @for (product of visibleProducts; track product.id) {
+          <article class="product-card">
+            <button type="button" class="product-image-button" (click)="openProduct(product)" [attr.aria-label]="'View details for ' + product.name"><img class="product-photo" [src]="product.image" [alt]="product.name + ' by PEHNAWA'" loading="lazy"/><span class="product-category">{{ product.category }}</span>@if (product.badge) { <span class="product-badge">{{ product.badge }}</span> }</button>
+            <button type="button" class="wishlist-button" (click)="toggleWishlist(product.id)" [attr.aria-label]="wishlisted.has(product.id) ? 'Remove from wishlist' : 'Add to wishlist'"><span [class.wished]="wishlisted.has(product.id)" aria-hidden="true">{{ wishlisted.has(product.id) ? '♥' : '♡' }}</span></button>
+            <div class="product-info"><p class="product-subtitle">{{ product.subtitle }}</p><button type="button" class="product-name" (click)="openProduct(product)">{{ product.name }}</button><div class="product-price-row"><span>{{ formatPrice(product.price) }}</span>@if (product.originalPrice) { <del>{{ formatPrice(product.originalPrice) }}</del> }<button type="button" class="quick-add" (click)="openProduct(product)" aria-label="Choose size and color">+</button></div><div class="product-swatches" aria-label="Available colors">@for (color of product.colors; track color.name) { <span class="product-swatch" [style.backgroundColor]="color.hex" [attr.aria-label]="color.name" [title]="color.name"></span> }</div></div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="atelier-note" id="story"><div class="page-shell atelier-inner"><span class="atelier-mark" aria-hidden="true">P.</span><p class="collection-kicker">A NOTE FROM OUR LITTLE ATELIER</p><h2>Clothes that feel<br>like <em>coming home.</em></h2><p>PEHNAWA brings together the familiar warmth of Indian craft and the ease of a modern wardrobe. Small details, softer mornings, pieces that become yours.</p><a href="#collection">Find something that feels like you <span aria-hidden="true">↗</span></a><span class="atelier-stamp">MADE TO<br>BE YOURS</span></div></section>
+
+  <section class="newsletter-band"><div class="page-shell newsletter-inner"><div><p class="collection-kicker">NOTES, NOT NOISE</p><h2>A little lovely in your inbox.</h2></div><a class="newsletter-whatsapp" [href]="whatsapp.chatUrl('Namaste PEHNAWA, I’d like to hear about new collections and styling suggestions.')" target="_blank" rel="noopener noreferrer">Keep me in the loop <span aria-hidden="true">↗</span></a></div></section>
+
+  @if (activeProduct; as product) {
+    <div class="store-overlay" role="presentation" (click)="closeProduct()">
+      <section class="product-detail-modal" role="dialog" aria-modal="true" [attr.aria-label]="product.name + ' product details'" (click)="$event.stopPropagation()">
+        <button type="button" class="overlay-close" (click)="closeProduct()" aria-label="Close product details">×</button>
+        <div class="detail-image-wrap"><img [src]="product.image" [alt]="product.name"/></div>
+        <div class="detail-copy"><p class="collection-kicker">{{ product.category }} EDIT · PEHNAWA</p><h2>{{ product.name }}</h2><p class="detail-price">{{ formatPrice(product.price) }} @if (product.originalPrice) { <del>{{ formatPrice(product.originalPrice) }}</del> }</p><p class="detail-description">{{ product.description }}</p>
+          <div class="selection-block"><div class="selection-label"><span>Colour</span><span>{{ selectedColor?.name }}</span></div><div class="color-options">@for (color of product.colors; track color.name) { <button type="button" class="color-option" [class.selected]="selectedColor?.name === color.name" [style.backgroundColor]="color.hex" (click)="chooseColor(color)" [attr.aria-label]="'Select ' + color.name" [attr.aria-pressed]="selectedColor?.name === color.name"></button> }</div></div>
+          <div class="selection-block"><div class="selection-label"><span>Select size</span><a [href]="whatsapp.chatUrl('Namaste PEHNAWA, could you help me choose a size for ' + product.name + '?')" target="_blank" rel="noopener noreferrer">Need help choosing?</a></div><div class="size-options">@for (size of product.sizes; track size) { <button type="button" [class.selected]="selectedSize === size" (click)="selectedSize = size" [attr.aria-pressed]="selectedSize === size">{{ size }}</button> }</div></div>
+          <button type="button" class="detail-add-button" (click)="addActiveProduct()">Add to bag <span>{{ formatPrice(product.price) }} ↗</span></button>
+          <a class="detail-whatsapp-link" [href]="whatsapp.chatUrl('Namaste PEHNAWA, I’m interested in ' + product.name + ' (' + (selectedColor?.name ?? '') + ', size ' + selectedSize + '). Could you help me with this piece?')" target="_blank" rel="noopener noreferrer">Ask us about this piece on WhatsApp ↗</a>
+          <p class="detail-note">Thoughtfully packed. Easy exchanges within 7 days.</p>
+        </div>
+      </section>
+    </div>
+  }
+
+  @if (cart.isOpen()) {
+    <div class="store-overlay cart-overlay" role="presentation" (click)="cart.close()">
+      <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Your shopping bag" (click)="$event.stopPropagation()">
+        <div class="cart-drawer-head"><div><p class="collection-kicker">A FEW LOVELY THINGS</p><h2>Your bag <span>({{ cart.count() }})</span></h2></div><button type="button" class="overlay-close inline-close" (click)="cart.close()" aria-label="Close shopping bag">×</button></div>
+        @if (cart.items().length === 0) {
+          <div class="empty-bag"><span aria-hidden="true">✳</span><h3>Your bag is waiting.</h3><p>Find a piece that feels like you.</p><button type="button" class="shop-button" (click)="cart.close()">Explore the collection <span aria-hidden="true">↗</span></button></div>
+        } @else {
+          <div class="cart-lines">@for (item of cart.items(); track item.product.id + item.size + item.color.name; let index = $index) { <article class="cart-line"><img [src]="item.product.image" [alt]="item.product.name"/><div class="cart-line-info"><h3>{{ item.product.name }}</h3><p>{{ item.color.name }} · {{ item.size }}</p><strong>{{ formatPrice(item.product.price) }}</strong><div class="quantity-control"><button type="button" (click)="cart.updateQuantity(index, item.quantity - 1)" [attr.aria-label]="'Remove one ' + item.product.name">−</button><span>{{ item.quantity }}</span><button type="button" (click)="cart.updateQuantity(index, item.quantity + 1)" aria-label="Add one">+</button><button type="button" class="remove-line" (click)="cart.remove(index)">Remove</button></div></div></article> }</div>
+          <div class="cart-drawer-foot"><div class="cart-subtotal"><span>Subtotal</span><strong>{{ formatPrice(cart.subtotal()) }}</strong></div><p>Delivery and final details can be confirmed with us on WhatsApp.</p><a class="checkout-button" [href]="whatsapp.chatUrl(cartEnquiryMessage())" target="_blank" rel="noopener noreferrer">Enquire about your bag <span aria-hidden="true">↗</span></a></div>
+        }
+      </aside>
+    </div>
+  }
+</main>
