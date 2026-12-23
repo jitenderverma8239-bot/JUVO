@@ -1,14 +1,47 @@
 <app-hero />
-<section class="trust-strip" aria-label="What to expect when working with JUVO">
-  <div class="page-shell trust-strip-inner">
-    <p><span aria-hidden="true">01</span><strong>Direct collaboration</strong><small>Work closely with the people building your site.</small></p>
-    <p><span aria-hidden="true">02</span><strong>Clear scope upfront</strong><small>Agree on deliverables and pricing before work begins.</small></p>
-    <p><span aria-hidden="true">03</span><strong>Designed for every screen</strong><small>Mobile-first layouts, considered through launch.</small></p>
-    <a routerLink="/pricing">Packages from ₹2,999 <span aria-hidden="true">↗</span></a>
+<section class="reference-capabilities" aria-label="Studio capabilities">
+  <div class="page-shell">
+    <p>Our studio focuses on</p>
+    <div class="capabilities-window">
+      <div class="capabilities-track">
+        <div class="capabilities-group">
+          <span>Strategy</span><span>UI / UX</span><span>Web Design</span><span>Development</span><span>E-commerce</span>
+        </div>
+        <div class="capabilities-group" aria-hidden="true">
+          <span>Strategy</span><span>UI / UX</span><span>Web Design</span><span>Development</span><span>E-commerce</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
-<app-services />
 <app-work />
-<app-about />
 <app-process />
-<app-contact />
+<app-about />
+<section class="studio-showcase section-pad" aria-labelledby="showcase-title">
+  <div class="page-shell">
+    <div class="studio-statement">
+      <p class="statement-kicker" id="showcase-title">JUVOS Studio</p>
+      <span class="statement-quote" aria-hidden="true">“</span>
+      <p class="statement-copy">We bring ideas to life through thoughtful design and digital experiences built for real people.</p>
+      <span class="statement-signature">Design · Development · Digital products</span>
+      <a routerLink="/work" class="statement-link">Explore our work <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="studio-afterword">
+      @for (word of afterwordWords; track $index; let index = $index) {
+        <span class="afterword-word" [style.--word-start]="(12 + index * 1.9) + '%'" [style.--word-end]="(17 + index * 1.9) + '%'">{{ word }}</span>{{ ' ' }}
+      }
+    </p>
+  </div>
+</section>
+<section class="reference-faq section-pad">
+  <div class="page-shell reference-faq-grid">
+    <div><p class="eyebrow">Frequently asked questions</p><h2>Questions<br>founders ask.</h2><p>Everything you need to know before starting a project.</p></div>
+    <div class="reference-faq-list">
+      <details><summary><span>01</span> How do we get started?<b aria-hidden="true">+</b></summary><p>Share your goals, budget and timeline through our project enquiry form. We’ll review your details and follow up.</p></details>
+      <details><summary><span>02</span> How long does a website take?<b aria-hidden="true">+</b></summary><p>Timing depends on the scope, content readiness and integrations. We’ll discuss a realistic timeline during the first conversation.</p></details>
+      <details><summary><span>03</span> Can you redesign an existing website?<b aria-hidden="true">+</b></summary><p>Yes. Choose Website Redesign in the enquiry form and tell us what you want to improve.</p></details>
+      <details><summary><span>04</span> Do you offer ongoing support?<b aria-hidden="true">+</b></summary><p>Support and maintenance can be included in the project scope. Mention your needs when you enquire.</p></details>
+    </div>
+  </div>
+</section>
+<div class="reference-final"><app-contact /></div>

@@ -1,22 +1,89 @@
-<section id="work" class="work-section section-pad">
+<section id="work" class="work-gallery" [class.work-gallery-page]="page()">
+  <svg class="work-shape-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <clipPath id="work-card-shape" clipPathUnits="objectBoundingBox">
+        <path d="M .09 0 H .47 C .54 0 .56 .015 .61 .085 C .65 .145 .69 .16 .75 .16 H .91 Q 1 .16 1 .29 V .87 Q 1 1 .91 1 H .09 Q 0 1 0 .87 V .14 Q 0 0 .09 0 Z" />
+      </clipPath>
+    </defs>
+  </svg>
   <div class="page-shell">
-    <div class="section-heading work-heading">
-      <p class="eyebrow">Selected work · JUVO studio</p>
-      <div><h2>Ideas made<br>real.</h2><p>A closer look at thoughtful digital experiences, designed to make everyday moments feel easier.</p></div>
-    </div>
-    <div class="project-grid">
-      <article class="project-card">
-        <div class="project-window"><div class="project-window-bar"><strong>JUVO Studio.</strong><span>/2025</span><i></i><i></i><i></i></div><div class="project-image project-image-workspace"><img src="/images/web-studio.avif" width="1180" height="982" loading="lazy" decoding="async" alt="Modern office with a computer displaying a website builder" /><span class="project-chip">Web design</span></div></div>
-        <div class="project-meta"><div><p>01 / WEB DESIGN &amp; DEVELOPMENT</p><h3>Digital, made to move you forward.</h3></div><span class="project-type">Strategy · Design · Build</span></div>
-      </article>
-      <article class="project-card">
-        <div class="project-window"><div class="project-window-bar"><strong>Pitch.cool.</strong><span>/2025</span><i></i><i></i><i></i></div><div class="project-image project-image-finance"><div class="finance-ui" aria-hidden="true"><span>YOUR MONEY, IN FOCUS</span><strong>₹24,680<span>.50</span></strong><div class="chart-line"></div><div class="chart-labels"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span></div></div><span class="project-chip">Fintech</span></div></div>
-        <div class="project-meta"><div><p>02 / FINANCE &amp; PRODUCTIVITY</p><h3>Clarity for every rupee.</h3></div><span class="project-type">UX/UI · Development</span></div>
-      </article>
-      <article class="project-card">
-        <div class="project-window"><div class="project-window-bar"><strong>Persuadme.</strong><span>/2025</span><i></i><i></i><i></i></div><div class="project-image project-image-learning"><img src="/images/learn.jpg" width="990" height="557" loading="lazy" decoding="async" alt="A welcoming digital learning experience" /><span class="project-chip">Education</span></div></div>
-        <div class="project-meta"><div><p>03 / LEARNING &amp; COMMUNITY</p><h3>Learning that feels human.</h3></div><span class="project-type">Brand · Web experience</span></div>
-      </article>
+    <header class="work-intro">
+      <p class="work-kicker">Selected work · JUVOS studio</p>
+      @if (page()) {
+        <h1>Real products<br>for real clients.</h1>
+      } @else {
+        <h2>Real products<br>for real clients.</h2>
+      }
+      <p class="work-intro-copy">Explore our digital design concepts and the thinking behind each interface.</p>
+    </header>
+    <div class="work-projects-track" [class.has-rail]="page()">
+      @if (page()) {
+        <div class="work-rail" scrollDraw aria-hidden="true">
+          <svg viewBox="0 0 32 600" preserveAspectRatio="none">
+            <path class="journey-stroke" pathLength="1" fill="none" stroke="#a8c52c" stroke-width="2"
+              vector-effect="non-scaling-stroke"
+              d="M16 0 V600" />
+          </svg>
+        </div>
+      }
+      <div class="work-grid">
+      @for (project of projects; track project.slug; let index = $index) {
+        @if (page() || index < 2) {
+          <article class="work-project">
+            <a class="work-project-link" [routerLink]="['/work', project.slug]" [attr.aria-label]="'View project: ' + project.title">
+              <app-product-preview [kind]="project.kind" [floating]="true" [compact]="!page()" />
+              <div class="work-project-copy">
+                <div>
+                  <p class="work-category">{{ project.category }}</p>
+                  <h3>{{ project.title }}</h3>
+                  <p class="work-description">{{ project.description }}</p>
+                </div>
+                <span class="work-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </article>
+        }
+      }
+      </div>
     </div>
   </div>
 </section>
+@if (page()) {
+  <section class="work-motion" aria-labelledby="work-motion-title">
+    <div class="page-shell">
+      <p class="work-kicker">Our approach</p>
+      <h2 id="work-motion-title">The trust behind our work.</h2>
+      <p class="work-trust-copy">Clear communication, thoughtful decisions and dependable delivery shape every project.</p>
+      <div class="work-motion-path" aria-hidden="true">
+        <svg class="journey-desktop" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="work-line-color" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#7394a5" />
+              <stop offset=".5" stop-color="#263f50" />
+              <stop offset="1" stop-color="#829da9" />
+            </linearGradient>
+          </defs>
+          <path class="journey-stroke" pathLength="1" fill="none" stroke="#d9f343" stroke-width="2" vector-effect="non-scaling-stroke"
+            d="M0 55 C180 55 260 190 440 165 C610 140 560 15 470 30 C360 50 510 190 700 160 C830 140 900 95 1000 95" />
+          <g class="work-path-labels" aria-hidden="true">
+            <text x="65" y="42">Work</text>
+            <text x="270" y="129">Discovery</text>
+            <text x="615" y="133">Trust factors</text>
+            <text x="905" y="80">Results</text>
+          </g>
+        </svg>
+        <svg class="journey-mobile" viewBox="0 0 360 160">
+          <path class="journey-stroke" pathLength="1" fill="none" stroke="#d9f343" stroke-width="2" vector-effect="non-scaling-stroke"
+            d="M0 35 C70 35 85 130 165 115 S210 20 155 35 C105 50 195 145 270 105 S330 70 360 70" />
+          <g class="work-path-labels" aria-hidden="true">
+            <text x="8" y="24">Work</text>
+            <text x="100" y="135">Discovery</text>
+            <text x="166" y="22">Trust factors</text>
+            <text x="300" y="57">Results</text>
+          </g>
+        </svg>
+      </div>
+      <a class="work-motion-link" routerLink="/start-a-project">Start a project <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+}

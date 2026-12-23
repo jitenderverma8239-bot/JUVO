@@ -1,19 +1,43 @@
 <footer class="site-footer">
   <div class="page-shell footer-main">
-    <div class="footer-intro"><a routerLink="/" fragment="home" class="footer-brand">JUVO<span>.</span></a>
+    <div class="footer-intro"><a routerLink="/" fragment="home" class="footer-brand">JUVOS<span>.</span></a>
       <p>Thoughtful digital experiences<br>for ambitious businesses.</p>
     </div>
     <div class="footer-nav"><span>Explore</span><a routerLink="/services">Services</a><a
         routerLink="/pricing">Pricing</a><a routerLink="/" fragment="work">Selected work</a><a routerLink="/"
         fragment="about">The studio</a></div>
-    <div class="footer-contact"><span>Have a good one?</span><a
-        [href]="whatsapp.chatUrl('Hi JUVO, I’d like to discuss a website project. Could we talk about what I need?')"
-        target="_blank" rel="noopener noreferrer">Chat with JUVO <span aria-hidden="true">↗</span></a>
-      <p>Prefer email? <a [href]="emailUrl" target="_blank" rel="noopener noreferrer">Jitenderverma8239@gmail.com</a></p><a
-        class="footer-instagram" href="https://www.instagram.com/juvos.store/" target="_blank"
-        rel="noopener noreferrer">Instagram · juvos.store <span aria-hidden="true">↗</span></a>
+    <div class="footer-social-column">
+      <div class="footer-socials" aria-label="Social profiles">
+        @for (social of socials; track social.name) {
+          <a class="social-link" role="link" [attr.href]="social.url"
+            [attr.target]="social.url ? '_blank' : null" [attr.rel]="social.url ? 'noopener noreferrer' : null"
+            [attr.aria-label]="social.name" [attr.aria-disabled]="social.url ? null : 'true'"
+            [attr.tabindex]="social.url ? null : -1" [attr.title]="social.url ? social.name : social.name + ' link coming soon'">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              @switch (social.name) {
+                @case ('Instagram') {
+                  <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+                  <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+                  <circle cx="17.5" cy="6.7" r="1.2" fill="currentColor" />
+                }
+                @case ('YouTube') {
+                  <path fill="currentColor" d="M21.6 7.1a2.8 2.8 0 0 0-2-2C17.8 4.6 12 4.6 12 4.6s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.9 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.9ZM10 15.3V8.7l5.7 3.3-5.7 3.3Z" />
+                }
+                @case ('LinkedIn') {
+                  <path fill="currentColor" d="M5.2 3.4a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.8 0h3.2v1.6h.1a3.5 3.5 0 0 1 3.2-1.9c3.5 0 4.2 2.2 4.2 5.1v6.7h-3.4v-5.9c0-1.4 0-3.1-2-3.1s-2.3 1.5-2.3 3v6H9.3V9Z" />
+                }
+              }
+            </svg>
+          </a>
+        }
+      </div>
     </div>
   </div>
-  <div class="page-shell footer-bottom"><span>© 2026 JUVO Studio · Made with care.</span><a routerLink="/"
+  <div class="page-shell footer-bottom"><span>© JUVOS · The Digital Product Studio · India · <a href="https://juvos.store/">juvos.store</a></span><nav class="footer-legal" aria-label="Company links"><a routerLink="/about">About</a><a routerLink="/company-information">Company information</a><a routerLink="/contact">Contact</a><a routerLink="/reviews">Reviews</a><a routerLink="/case-studies">Case studies</a><a routerLink="/privacy-policy">Privacy</a><a routerLink="/terms-and-conditions">Terms</a></nav><a routerLink="/"
       fragment="home">Back to top ↑</a></div>
 </footer>
+
+
+
+
+

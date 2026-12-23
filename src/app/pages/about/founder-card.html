@@ -1,0 +1,15 @@
+<div class="founder-stage">
+  <div class="hanger-anchor" #anchor>
+    <div class="pendulum" #pendulum>
+      <button class="founder-handle" type="button" aria-label="Jitender Verma, founder. Drag to swing the card."
+        (pointerdown)="grab($event)" (pointermove)="move($event)"
+        (pointerup)="release($event)" (pointercancel)="release($event)" (click)="keyboardClick($event)">
+        <span class="strap" aria-hidden="true"><span class="strap-clip"></span></span>
+        <span class="portrait-card">
+          <img src="/images/jitender-verma-founder.png" alt="Jitender Verma" loading="lazy" decoding="async" draggable="false">
+          <span class="portrait-caption"><strong>Jitender Verma</strong><small>Founder, JUVOS</small></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -45,7 +45,9 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "src/reference-theme.css",
+              "src/journey-theme.css"
             ]
           },
           "configurations": {

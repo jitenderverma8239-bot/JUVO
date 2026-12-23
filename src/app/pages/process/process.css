@@ -1,0 +1,116 @@
+:host { display: block; }
+
+.reference-process.journey-section {
+  position: relative;
+  overflow: clip;
+  min-height: clamp(1250px, 190svh, 2200px);
+  padding: 17svh 0 0;
+  background: #073d35;
+  color: #f2f8ef;
+}
+.journey-content { position: sticky; top: 17svh; z-index: 2; pointer-events: none; }
+.journey-heading { max-width: min(40%, 480px); text-align: left; }
+.journey-heading .eyebrow { margin: 0 0 22px; color: #d9f343; }
+.journey-heading h2 {
+  margin: 0 0 20px;
+  font-size: clamp(2.6rem, 4.6vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.06;
+}
+.journey-heading > p:last-child {
+  margin: 0;
+  max-width: 360px;
+  color: #c2d9cc;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.journey-map {
+  position: absolute;
+  inset: 0 max(1.5rem, calc((100% - 1240px) / 2)) 0 auto;
+  width: min(55%, 700px);
+  height: auto;
+  isolation: isolate;
+}
+.journey-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.journey-guide { visibility: hidden; }
+.journey-map .journey-stroke {
+  fill: none;
+  stroke: #d9f343;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+}
+.journey-map .journey-marker {
+  fill: #efff96;
+  stroke: #d9f343;
+  stroke-width: 2;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px #d9f343);
+}
+.journey-point {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.point-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #073d35;
+  color: #e4f977;
+  transform: none;
+}
+.journey-map .point-icon svg {
+  position: static;
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.point-label {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: transparent;
+}
+.point-right .point-label { left: auto; right: calc(100% + 8px); text-align: right; }
+.point-label small { color: #d9f343; font-size: .65rem; font-weight: 700; }
+.point-label strong { color: #f2f8ef; font-size: clamp(.9rem, 1.45vw, 1.3rem); font-weight: 600; }
+
+@media (max-width: 680px) {
+  .reference-process.journey-section { min-height: 0; padding: 48px 0 0; }
+  .journey-content { position: relative; top: auto; }
+  .journey-heading { max-width: 100%; }
+  .journey-heading .eyebrow { margin-bottom: 16px; }
+  .journey-map { position: relative; inset: auto; width: 94%; height: 1150px; margin: 20px auto 0; }
+  .point-icon { width: 28px; height: 28px; }
+  .journey-map .point-icon svg { width: 18px; height: 18px; }
+  .point-label { left: calc(100% + 3px); }
+  .point-right .point-label { right: calc(100% + 3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-map .journey-stroke { stroke-dashoffset: 0; }
+}

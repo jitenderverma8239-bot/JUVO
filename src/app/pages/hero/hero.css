@@ -1,0 +1,181 @@
+:host { display: block; }
+
+.reference-hero {
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 44px) 0 clamp(25px, 3vw, 44px);
+  background: radial-gradient(ellipse at 50% 45%, #fafbf7, #f0f1ed 70%);
+  color: #18201c;
+}
+.reference-heading, .reference-hero-bottom { text-align: center; }
+.reference-heading h1 {
+  margin: 0;
+  font-family: var(--font-sans, "Segoe UI", system-ui, sans-serif);
+  font-size: clamp(2.8rem, 5.3vw, 5.2rem);
+  font-weight: 600;
+  letter-spacing: -.07em;
+  line-height: 1.02;
+}
+.heading-line {
+  display: block;
+  min-height: 1.02em;
+  text-align: center;
+  white-space: pre;
+}
+.heading-accent { color: #54876e; }
+.reference-hero-bottom { margin: 0 auto; }
+@media (max-width: 680px) {
+  .reference-heading h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+}
+/* Seven compact, overlapping previews in a continuous strip. */
+.reference-strip {
+  --strip-width: max(900px, min(96vw, 1800px));
+  --strip-gap: clamp(5px, .55vw, 11px);
+  position: relative;
+  width: min(96vw, 1800px);
+  height: clamp(155px, 15.8vw, 285px);
+  margin: clamp(22px, 3vw, 48px) auto 14px;
+  overflow: hidden;
+  isolation: isolate;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.reference-strip-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  will-change: transform;
+}
+.reference-strip-group {
+  display: flex;
+  flex: 0 0 var(--strip-width);
+  width: var(--strip-width);
+  height: 100%;
+  align-items: center;
+  gap: var(--strip-gap);
+  padding: 10px var(--strip-gap) 18px 0;
+}
+.strip-card {
+  position: relative;
+  flex: 0 0 calc((var(--strip-width) - 7 * var(--strip-gap)) / 7);
+  height: 86%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(26 40 30 / .12);
+  border-radius: clamp(10px, 1.05vw, 19px);
+  box-shadow: 0 8px 18px rgb(23 37 28 / .15);
+  transform: none;
+}
+.strip-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.strip-spaces, .strip-pulse, .strip-design, .strip-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 6%;
+  padding: clamp(10px, 1.35vw, 24px);
+}
+.strip-card > span, .strip-card > small {
+  font-size: clamp(6px, .58vw, 11px);
+  font-weight: 700;
+}
+.strip-card > span { letter-spacing: .07em; }
+.strip-card > strong {
+  font-size: clamp(19px, 2.25vw, 42px);
+  font-weight: 650;
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+.strip-card > small { margin-top: auto; }
+.strip-spaces { background: #dfd4c2; color: #4b4439; }
+.strip-spaces > i {
+  flex: 1;
+  border-radius: 50% 50% 7px 7px;
+  background: linear-gradient(140deg, #c0ad90, #ece4d6 48%, #9c8569);
+}
+.strip-pulse { background: linear-gradient(155deg, #211536, #4d398d); color: #f1ecff; }
+.strip-bars { display: flex; flex: 1; align-items: end; gap: 6%; padding-bottom: 4%; }
+.strip-bars i { flex: 1; height: 42%; border-radius: 4px; background: #ad98ff; }
+.strip-bars i:nth-child(2) { height: 66%; }
+.strip-bars i:nth-child(3) { height: 52%; }
+.strip-bars i:nth-child(4) { height: 90%; }
+.strip-bars i:nth-child(5) { height: 73%; }
+.strip-design { background: #f7f7ef; color: #22362a; }
+.strip-design > i { flex: 1; border-radius: 7px; background: linear-gradient(135deg, #b6d83c, #316b4b); }
+.strip-flow { background: #173c30; color: #e9f4d9; }
+.strip-flow > i {
+  flex: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #e2f87e, #9bc235 28%, #38724a 57%, #183d2d 78%);
+}
+@media (max-width: 680px) {
+  .reference-strip { --strip-width: 900px; height: 165px; width: 94vw; }
+  .strip-card > strong { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-strip { overflow-x: auto; mask-image: none; }
+  .reference-strip-track { animation: none; will-change: auto; }
+  .reference-strip-group[aria-hidden="true"] { display: none; }
+}
+
+/* Keep the hero content-sized on tall screens. The navigation occupies its own space. */
+.reference-hero {
+  padding: clamp(88px, 7vw, 112px) 0 clamp(28px, 3vw, 46px);
+}
+.reference-strip {
+  margin: clamp(20px, 2.1vw, 34px) auto clamp(12px, 1.2vw, 20px);
+}
+.heading-accent { color: #477b62; }
+
+.reference-strip-group { position: relative; }
+.reference-strip-track { position: relative; }
+.strip-card { transform-origin: center; backface-visibility: hidden; }
+.strip-photo { background: #dfe4dd; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reference-strip.is-entering .reference-strip-track {
+    animation: gallery-marquee 38s linear 1.45s infinite both;
+    will-change: transform;
+  }
+  .reference-strip.is-entering .strip-card {
+    animation: gallery-card-enter .85s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: var(--entry-delay, .12s);
+  }
+  .strip-card:nth-child(3n + 1) { --entry-x: -70px; --entry-y: -42px; --entry-delay: .18s; }
+  .strip-card:nth-child(3n + 2) { --entry-x: 70px; --entry-y: -42px; --entry-delay: .26s; }
+  .strip-card:nth-child(3n) { --entry-x: 0px; --entry-y: -65px; --entry-delay: .1s; }
+}
+@keyframes gallery-card-enter {
+  from { opacity: 0; translate: var(--entry-x) var(--entry-y); }
+  to { opacity: 1; translate: 0 0; }
+  }
+@keyframes gallery-marquee {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(-50%,0,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reference-strip { width: min(94vw, 1100px); height: auto; overflow: hidden; mask-image: none; }
+  .reference-strip-track, .reference-strip-group { width: 100%; height: auto; }
+  .reference-strip-group { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 8px 0; }
+  .strip-card:nth-child(n) { height: clamp(90px, 14vw, 170px); transform: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 680px) {
+  .reference-strip-group { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(html:has(#juvo-splash)) .reference-hero-bottom { opacity: 0; }
+  :host-context(.intro-ready) .reference-hero-bottom {
+    animation: hero-content-in .65s cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+@keyframes hero-content-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

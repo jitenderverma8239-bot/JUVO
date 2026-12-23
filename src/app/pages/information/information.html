@@ -1,0 +1,48 @@
+@if (isReviews) {
+  <main class="reviews-page page-shell">
+    <nav class="information-crumb" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><span>Client feedback</span></nav>
+    <header class="reviews-hero">
+      <div class="reviews-heading">
+        <p class="eyebrow"><span class="reviews-dot" aria-hidden="true"></span> Client feedback</p>
+        <h1>Client Reviews<span>.</span></h1>
+        <p class="reviews-lead">The people and perspectives behind our collaborations.</p>
+        <p class="reviews-description">A place for clients to share their experience working with JUVOS, from the first conversation to launch.</p>
+      </div>
+      <figure class="reviews-image">
+        <img src="/images/juvos-studio-brand.webp" width="1672" height="941" alt="JUVOS digital product studio workspace" decoding="async">
+        <figcaption><span>JUVOS Studio</span><span>Digital product studio</span></figcaption>
+      </figure>
+    </header>
+    <section class="reviews-panel" aria-labelledby="reviews-share-title">
+      <div class="reviews-quote" aria-hidden="true">“</div>
+      <div class="reviews-panel-copy">
+        <p class="eyebrow">Share your feedback</p>
+        <h2 id="reviews-share-title">Worked with us?</h2>
+        <p>Tell us about your project and your experience. We’ll ask for your permission before publishing your feedback.</p>
+      </div>
+      <a class="reviews-action" [href]="whatsapp.chatUrl('Hi JUVOS, I’d like to share feedback about our project.')" target="_blank" rel="noopener noreferrer">Share feedback <span aria-hidden="true">↗</span></a>
+    </section>
+    <p class="reviews-note">Client reviews will appear here when they’re ready for public sharing.</p>
+  </main>
+} @else {
+
+  <main class="information-page page-shell">
+    <nav class="information-crumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> <span aria-hidden="true">/</span> <span>{{ page.eyebrow }}</span></nav>
+    <header class="information-header">
+      <div><p class="eyebrow">{{ page.eyebrow }}</p><h1>{{ page.title.split(' | ')[0] }}</h1>
+        <p class="information-intro">{{ page.intro }}</p>
+      </div>
+    </header>
+    <div class="information-sections">
+      @for (section of page.sections; track section.heading) {
+        <section><h2>{{ section.heading }}</h2><p>{{ section.text }}</p></section>
+      }
+    </div>
+    <div class="information-actions">
+      @if (isContact) { <a routerLink="/start-a-project" class="text-link">Start a project ↗</a> }
+      @if (isStudies) { <a routerLink="/" fragment="work" class="text-link">Explore selected work ↗</a> }
+      <a routerLink="/contact" class="text-link">Contact JUVOS ↗</a>
+      <a routerLink="/services" class="text-link">Explore services ↗</a>
+    </div>
+  </main>
+}

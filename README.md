@@ -1,79 +1,79 @@
-# Juvo
+# JUVOS website
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+Angular frontend and FastAPI enquiry service. PostgreSQL stores enquiries, administrator accounts and sessions, notes, status history, notification attempts and rate-limit counters. Alembic manages the schema.
 
-## Development server
+## Local setup
 
-Run Node.js 24 or newer. Start the lead API in one terminal:
+Install Node.js 24, Python 3.12 and PostgreSQL 16, or use Docker Compose below.
 
-```bash
-npm run start:api
-```
+1. Run `npm ci`.
+2. Create a Python virtual environment and install `pip install -r backend/requirements.txt`.
+3. Copy `.env.example` to `.env` and set DATABASE_URL to your local PostgreSQL connection string. Use a unique random JWT_SECRET_KEY of at least 32 characters. Set ALLOWED_ORIGINS to `http://localhost:4200` and TRUST_PROXY to false for direct local access.
+4. Run `alembic upgrade head`.
+5. Run `python -m backend.cli create-admin --email admin@example.com` and enter a password of 12–128 characters when prompted.
+6. Run `uvicorn backend.app:app --host 127.0.0.1 --port 3000` and `python -m backend.worker` in separate terminals.
+7. Run `npm start`. Visit http://localhost:4200/start-a-project or /admin. The development proxy forwards /api to port 3000.
 
-Start Angular in a second terminal:
+The backend reads environment variables and optionally .env and .env.local. Keep those files private. Generate a secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
 
-```bash
-npm start
-```
+## API
 
-Angular proxies `/api` to `http://localhost:3000`. New project enquiries are stored in `data/leads.sqlite`; the database is excluded from Git. Records include all submitted fields, an ISO submission timestamp and an initial `new` status. Set `LEADS_DB_PATH` to a persistent disk path on your host. In production, route same-origin `/api` requests to the Node API, set `APP_ORIGIN` to the public website origin and set `TRUST_PROXY=true` only behind a trusted reverse proxy.
+Interactive OpenAPI documentation is available at /docs and the schema at /openapi.json on the API server. The frontend proxy exposes /api only. All admin endpoints require an Authorization Bearer token obtained from login.
 
-For private lead review and status updates, set `ADMIN_API_TOKEN` on the API host to a random secret of at least 32 characters. Keep it out of Angular and source control. Use `GET /api/admin/leads` with `Authorization: Bearer <token>` to list submissions; update a lead with `PATCH /api/admin/leads/{id}/status` and a JSON status of `new`, `contacted`, `qualified`, `won` or `lost`.
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | /api/enquiries | Validate and save a project enquiry |
+| POST | /api/admin/login | Authenticate with email and password |
+| POST | /api/admin/logout | Revoke the current session |
+| GET | /api/admin/enquiries | Search and paginate |
+| GET | /api/admin/enquiries/{id} | Read details, notes, history and email attempts |
+| PATCH | /api/admin/enquiries/{id} | Set status or add a note |
+| DELETE | /api/admin/enquiries/{id}?confirm=true | Permanently delete |
+| GET | /api/admin/enquiries/export | Download filtered CSV |
+| GET | /api/admin/dashboard/stats | Total, new and completed counts |
+| GET | /api/health | Database connectivity |
 
-The API sends a notification for each new enquiry through Resend when `RESEND_API_KEY`, `MAIL_FROM` and `LEAD_NOTIFICATION_EMAIL` are configured. The sender domain must be verified in Resend. Copy `.env.example` to `.env`, add the Resend API key and a verified sender address, then start the full production stack with `docker compose up --build -d`. The notification recipient defaults to `Jitenderverma8239@gmail.com`. If email delivery fails, the enquiry remains stored and the API logs the delivery error; the form says email notifications are not configured. Never put the Resend key in Angular or commit it.
+Public submissions use a UUID submissionId for retry protection. Reusing it with different content returns 409. The API returns 201 for a new enquiry, 200 for an identical retry, 422 for invalid fields, 429 for rate limits and 503 for database failures. Admin list filters include q, status, date_from, date_to, limit and offset. Dates are UTC. PATCH accepts status and/or note. Status values are new, contacted, in_progress and completed.
 
-The Compose setup runs both the website and API, routes `/api` requests through Nginx and stores enquiries in a persistent Docker volume. For local development, continue to run `npm run start:api` and `npm start` in separate terminals. Set the Resend environment variables in the API process to enable local email notifications too.
+## Email
 
-The database contains personal contact details. Restrict filesystem and backup access to people handling enquiries, and keep the database on persistent storage. The form only shows success after the API confirms that it saved the enquiry.
+Set RESEND_API_KEY, MAIL_FROM and LEAD_NOTIFICATION_EMAIL in the private environment. MAIL_FROM must use a domain verified with Resend. LEAD_NOTIFICATION_CC accepts optional comma-separated addresses. The API saves the enquiry and two notification jobs in one transaction and responds immediately. The separate worker polls every second and retries failed jobs with backoff. Start the worker to send emails. Delivery logs appear in the admin detail view. A sent status means provider acceptance, and inbox receipt must be verified separately. Without credentials jobs remain queued for retry.
 
-Run API persistence and validation checks with:
+## Ubuntu EC2 deployment
 
-```bash
-npm run test:api
-```
+Install Docker Engine and Docker Compose using the official Docker Ubuntu instructions. Restrict SSH to administrator IPs and expose only ports 80 and 443 publicly. Keep PostgreSQL private.
 
-## Code scaffolding
+1. Copy the project to the server. Create a private .env from .env.example and restrict it with `chmod 600 .env`. Replace the example database password in both POSTGRES_PASSWORD and DATABASE_URL with the same random URL-safe value. Set a separate JWT secret, the HTTPS origin and email settings.
+2. Run `docker compose up --build -d`. The migration service runs before the API and worker. The web service binds to 127.0.0.1:8080.
+3. Create an administrator with `docker compose exec api python -m backend.cli create-admin --email admin@example.com`.
+4. Point DNS to the EC2 address. Install Nginx and obtain a valid certificate for juvos.store and www.juvos.store using your ACME client. Adapt deploy/edge-nginx.conf.example to the certificate paths, install it in the host Nginx configuration, run `sudo nginx -t` and reload Nginx. Configure certificate renewal and test it.
+5. Verify HTTPS, submit a real enquiry, check the dashboard and confirm both emails in the recipients' inboxes. Monitor `docker compose logs api worker migrate` and provider delivery events.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+TRUST_PROXY=true accepts X-Real-IP from the private API ingress. The API must remain inaccessible publicly. The host edge must overwrite X-Forwarded-For with the client address. Adjust the trusted network ranges in nginx.conf to match the actual Docker ingress network. Protect the host and container network from untrusted peers.
 
-```bash
-ng generate component component-name
-```
+## Backups and upgrades
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Run `docker compose exec -T db pg_dump -U juvos -d juvos -Fc > juvos-backup.dump`. Encrypt backups, store them off the instance and test restoration regularly. Restore into a separate empty database using `pg_restore` with a matching PostgreSQL version. Restrict access to backups because they contain personal information. Take a backup before upgrades, then rebuild and run the migration service through Compose. Never remove the pg-data volume while retaining data.
 
-```bash
-ng generate --help
-```
+For legacy SQLite data, back it up first. The optional `python -m backend.cli import-sqlite --path PATH` imports the old lead_enquiries table without sending emails. Run against the intended database after reviewing status mappings.
 
-## Building
+## Verification
 
-To build the project run:
+Run `python -m unittest backend.test_app` for isolated API tests and `npm run build` for the frontend build. Tests use temporary SQLite storage and mocked email transport. PostgreSQL migration, actual provider delivery, TLS and browser end-to-end checks require the deployment environment. See TESTING.md for current results.
 
-```bash
-ng build
-```
+## Database schema
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The initial Alembic revision in migrations/versions defines the complete schema.
 
-## Running unit tests
+| Table | Purpose |
+| --- | --- |
+| admin_users | Unique email, Argon2 password hash, active flag |
+| admin_sessions | Revocable JWT session identifiers and expiry |
+| enquiries | UUID, unique submission ID, contact and project fields, source, status and timestamps |
+| admin_notes | Enquiry and administrator references, note text and timestamp |
+| enquiry_status_history | Previous and new status, administrator reference and timestamp |
+| email_notifications | Per-enquiry admin and client delivery jobs, retry state and provider ID |
+| email_attempt_logs | Individual notification attempts and errors |
+| rate_buckets | Hashed rate-limit keys, counts and expiry |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Enquiry children cascade on deletion. Search and status/date indexes support the dashboard. Notification jobs are claimed using PostgreSQL row locks.

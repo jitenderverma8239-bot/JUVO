@@ -1,15 +1,17 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Hero } from '../hero/hero';
-import { Services } from '../services/services';
 import { Work } from '../work/work';
 import { About } from '../about/about';
 import { Process } from '../process/process';
 import { Contact } from '../contact/contact';
-import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [Hero, Services, Work, About, Process, Contact, RouterLink],
+  imports: [Hero, Work, About, Process, Contact, RouterLink],
   selector: 'app-home',
   templateUrl: './home.html',
+  styleUrl: './home.css',
 })
-export class Home {}
+export class Home {
+  readonly afterwordWords = 'Launching is just the beginning. We stay with you after launch, helping keep your product fast, reliable and ready to grow.'.split(' ');
+}

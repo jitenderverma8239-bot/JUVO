@@ -1,16 +1,16 @@
 <header class="site-header">
   <nav class="header-inner page-shell" aria-label="Main navigation">
-    <a routerLink="/" fragment="home" (click)="navigateTo('home')" class="brand" aria-label="JUVO home"><span class="brand-mark"><img src="/favicon.ico.ico" alt="" width="38" height="38"></span><span class="brand-word">JUVO<span>.</span><small>Independent web studio</small></span></a>
+    <a routerLink="/" fragment="home" (click)="navigateTo('home')" class="brand" aria-label="JUVOS home"><span class="brand-mark"><img src="/assets/images/brand/juvo-logo.png" alt="JUVOS logo" width="38" height="38"></span><span class="brand-word">JUVOS<span>.</span><small>Independent web studio</small></span></a>
     <ul class="desktop-navigation">
       <li><a routerLink="/start-a-project" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()" class="nav-link">Start a project</a></li>
       <li><a routerLink="/services" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()" class="nav-link">Services</a></li>
       <li><a routerLink="/pricing" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()" class="nav-link">Pricing</a></li>
-      <li><a routerLink="/" fragment="work" (click)="navigateTo('work')" [class.active]="isHomePage && active === 'work'" class="nav-link">Work</a></li>
+      <li><a routerLink="/work" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Work</a></li>
       <li><a routerLink="/" fragment="process" (click)="navigateTo('process')" [class.active]="isHomePage && active === 'process'" class="nav-link">Process</a></li>
       <li><a routerLink="/" fragment="about" (click)="navigateTo('about')" [class.active]="isHomePage && active === 'about'" class="nav-link">Studio</a></li>
       <li><a routerLink="/" fragment="contact" (click)="navigateTo('contact')" [class.active]="isHomePage && active === 'contact'" class="nav-link">Contact</a></li>
     </ul>
-    <a class="header-cta" [href]="whatsapp.chatUrl('Hi JUVO, I’d like to talk about a website project. Could you help me choose the right next step?')" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+    <a class="header-cta" [href]="whatsapp.chatUrl('Hi JUVOS, I’d like to talk about a website project. Could you help me choose the right next step?')" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
     <button type="button" class="mobile-menu-toggle" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-controls="mobile-navigation" [attr.aria-label]="menuOpen ? 'Close navigation menu' : 'Open navigation menu'">
       @if (menuOpen) { <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" /></svg> }
       @else { <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" /></svg> }
@@ -20,10 +20,12 @@
     <a routerLink="/start-a-project" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()" class="mobile-nav-link">Start a project</a>
     <a routerLink="/services" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()" class="mobile-nav-link">Services</a>
     <a routerLink="/pricing" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()" class="mobile-nav-link">Pricing</a>
-    <a routerLink="/" fragment="work" (click)="navigateTo('work')" class="mobile-nav-link" [class.active]="isHomePage && active === 'work'">Work</a>
+    <a routerLink="/work" routerLinkActive="active" (click)="closeMenu()" class="mobile-nav-link">Work</a>
     <a routerLink="/" fragment="process" (click)="navigateTo('process')" class="mobile-nav-link" [class.active]="isHomePage && active === 'process'">Process</a>
     <a routerLink="/" fragment="about" (click)="navigateTo('about')" class="mobile-nav-link" [class.active]="isHomePage && active === 'about'">Studio</a>
     <a routerLink="/" fragment="contact" (click)="navigateTo('contact')" class="mobile-nav-link" [class.active]="isHomePage && active === 'contact'">Contact</a>
-    <a class="mobile-nav-cta" [href]="whatsapp.chatUrl('Hi JUVO, I’d like to talk about a website project.')" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+    <a class="mobile-nav-cta" [href]="whatsapp.chatUrl('Hi JUVOS, I’d like to talk about a website project.')" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
   </nav>
 </header>
+
+

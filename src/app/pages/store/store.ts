@@ -38,7 +38,7 @@ export class Store {
     },
     {
       id: 5, name: 'Mira Draped Dress', category: 'Western', subtitle: 'After hours · Satin touch', price: 4490, originalPrice: 4990,
-      image: '/images/pehnawa/draped-dress.webp', badge: 'A JUVO edit', sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      image: '/images/pehnawa/draped-dress.webp', badge: 'A JUVOS edit', sizes: ['XS', 'S', 'M', 'L', 'XL'],
       colors: [{ name: 'Rosewood', hex: '#a65e63' }, { name: 'Black', hex: '#282526' }],
       description: 'Clean lines, a gently gathered waist and a fluid satin-touch finish bring an effortless polish to your evening edit.',
     },

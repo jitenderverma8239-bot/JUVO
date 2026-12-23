@@ -1,0 +1,103 @@
+/* Floating previews sit behind the front panel. */
+.work-gallery:not(.work-gallery-page) .work-grid {
+  width: min(100%, 820px);
+  margin-inline: auto;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.work-gallery .work-project {
+  overflow: visible;
+}
+
+.work-gallery .work-project-link {
+  position: relative;
+  display: block;
+  border-radius: 0;
+  filter: drop-shadow(0 10px 14px rgb(30 48 34 / .08));
+}
+
+.work-gallery .work-project-copy {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  z-index: 2;
+  min-height: clamp(170px, 19vw, 255px);
+  margin-top: clamp(-64px, -5vw, -26px);
+  padding: clamp(28px, 3.3vw, 46px) clamp(22px, 2.6vw, 38px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.work-gallery .work-project-copy::before,
+.work-gallery .work-project-copy::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: url(#work-card-shape);
+}
+
+.work-gallery .work-project-copy::before {
+  inset: 0;
+  background: #cbd5c9;
+}
+
+.work-gallery .work-project-copy::after {
+  inset: 1px;
+  background: radial-gradient(ellipse at 78% 8%, rgb(156 185 151 / .22), transparent 44%),
+    linear-gradient(155deg, #f7f8f2, #fafbf6 70%);
+}
+
+.work-gallery .work-project:nth-child(even) .work-project-copy::after {
+  background: radial-gradient(ellipse at 78% 8%, rgb(164 140 215 / .24), transparent 45%),
+    linear-gradient(155deg, #f6f5f5, #fafbf6 70%);
+}
+
+.work-gallery .work-project-copy > div { display: contents; }
+.work-gallery .work-project-copy h3 { font-size: clamp(1.35rem, 2.5vw, 2.3rem); }
+.work-gallery .work-description { max-width: 85%; margin-top: 8px; }
+.work-gallery .work-category {
+  position: absolute;
+  left: clamp(22px, 2.6vw, 38px);
+  bottom: clamp(20px, 2.4vw, 34px);
+  margin: 0;
+}
+.work-gallery .work-arrow {
+  position: absolute;
+  right: clamp(22px, 2.6vw, 38px);
+  bottom: clamp(16px, 2vw, 28px);
+  width: 42px;
+  height: 42px;
+}
+
+@media (max-width: 680px) {
+  .work-gallery:not(.work-gallery-page) .work-grid { max-width: 440px; }
+  .work-gallery .work-project-copy { min-height: 170px; padding-top: 28px; }
+}
+@media (min-width: 681px) {
+  .work-gallery:not(.work-gallery-page) .work-project:nth-child(even) { margin-top: 12px; }
+}
+
+.work-gallery .work-project-link {
+  filter: none;
+  border-radius: 0;
+  background: transparent;
+}
+.work-gallery .work-project-copy {
+  clip-path: url(#work-card-shape);
+  box-shadow: none;
+  backdrop-filter: blur(16px);
+}
+.work-gallery .work-project-copy::before { background: transparent; }
+.work-gallery .work-project-copy::after {
+  inset: 0;
+  background: radial-gradient(ellipse at 78% 8%, rgb(156 185 151 / .2), transparent 44%),
+    linear-gradient(155deg, rgb(248 250 243 / .66), rgb(248 250 243 / .4) 70%);
+}
+.work-gallery .work-project:nth-child(even) .work-project-copy::after {
+  background: radial-gradient(ellipse at 78% 8%, rgb(164 140 215 / .22), transparent 45%),
+    linear-gradient(155deg, rgb(248 247 249 / .66), rgb(248 250 243 / .4) 70%);
+}

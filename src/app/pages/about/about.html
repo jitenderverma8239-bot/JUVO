@@ -1,8 +1,32 @@
-<section id="about" class="about-section section-pad">
-  <div class="page-shell about-grid">
-    <div class="about-title"><p class="eyebrow">Why JUVO</p><h2>A little less agency.<br><span>A lot more partnership.</span></h2></div>
-    <div class="about-content"><p class="about-lead">We’re an independent digital studio for people who care about getting the details right—and making the right things happen.</p>
-      <div class="value-list"><article><span>01</span><div><h3>Senior hands, start to finish</h3><p>The people shaping the plan are the people making the work.</p></div></article><article><span>02</span><div><h3>Small team, close collaboration</h3><p>Direct conversations, clear decisions and no layers between us.</p></div></article><article><span>03</span><div><h3>Built around real outcomes</h3><p>Thoughtful craft that serves your customers and your business.</p></div></article></div>
+<section id="about" class="about-section studio-introduction" #section>
+    <svg class="studio-connector" #connector aria-hidden="true" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="studio-ribbon-color" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#648b20" />
+          <stop offset=".4" stop-color="#c5eb35" />
+          <stop offset=".65" stop-color="#edff94" />
+          <stop offset="1" stop-color="#7da529" />
+        </linearGradient>
+        <path id="studio-ribbon-path" pathLength="1" />
+      </defs>
+      <g class="ribbon-strokes" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#studio-ribbon-path" class="ribbon-shadow" />
+        <use href="#studio-ribbon-path" class="ribbon-edge" />
+        <use href="#studio-ribbon-path" class="ribbon-face" />
+        <use href="#studio-ribbon-path" class="ribbon-highlight" />
+      </g>
+    </svg>
+  <div class="page-shell">
+    <div class="studio-intro-grid">
+      <div class="studio-intro-copy">
+        <p class="eyebrow">About the studio</p>
+        <h2>Hello,<br>we’re <span>JUVOS.</span></h2>
+        <p>We’re an independent digital product studio in India. We bring strategy, design and development together to build thoughtful digital experiences.</p>
+        <p>Our team works closely with you from the first conversation through launch.</p>
+        <div class="founder-credit"><strong>Jitender Verma</strong><span>Founder, JUVOS</span></div>
+        <a routerLink="/about" class="reference-work-link">About our studio <span aria-hidden="true">↗</span></a>
+      </div>
+      <app-founder-card />
     </div>
   </div>
 </section>

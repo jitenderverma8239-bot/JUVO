@@ -1,0 +1,69 @@
+<main class="admin page-shell">
+  <header><p class="eyebrow">JUVOS administration</p><h1>Enquiry dashboard</h1>
+    <a routerLink="/" class="text-link">Return to website</a>
+  </header>
+  <p role="status" aria-live="polite">{{ message }}</p>
+  @if (!api.signedIn) {
+    <form class="panel login" (ngSubmit)="login()">
+      <h2>Admin sign in</h2>
+      <label>Email <input type="email" name="email" [(ngModel)]="email" required autocomplete="username"></label>
+      <label>Password <input type="password" name="password" [(ngModel)]="password" required autocomplete="current-password"></label>
+      <button [disabled]="busy">Sign in</button>
+    </form>
+  } @else {
+    <div class="toolbar"><button (click)="logout()">Sign out</button><button (click)="download()">Export CSV</button></div>
+    <section class="stats" aria-label="Dashboard statistics">
+      <article class="panel">Total <strong>{{ stats.total }}</strong></article>
+      <article class="panel">New <strong>{{ stats.new }}</strong></article>
+      <article class="panel">Completed <strong>{{ stats.completed }}</strong></article>
+    </section>
+    <form class="panel filters" (ngSubmit)="applyFilters()">
+      <label>Search name, email or phone <input name="q" [(ngModel)]="filters.q"></label>
+      <label>Status <select name="filterStatus" [(ngModel)]="filters.status"><option value="">All</option>
+        @for (s of statuses; track s) { <option [value]="s">{{ label(s) }}</option> }
+      </select></label>
+      <label>From <input type="date" name="from" [(ngModel)]="filters.date_from"></label>
+      <label>To <input type="date" name="to" [(ngModel)]="filters.date_to"></label>
+      <button>Apply filters</button>
+    </form>
+    <section class="panel"><h2>Enquiries</h2>
+      @if (!items.length) { <p>No matching enquiries.</p> }
+      @for (lead of items; track lead.id) {
+        <button class="lead-row" (click)="open(lead.id)">
+          <strong>{{ lead.full_name }}</strong><span>{{ lead.email }}</span>
+          <span>{{ label(lead.status) }} · {{ lead.created_at | date:'medium' }}</span>
+        </button>
+      }
+      <div class="toolbar"><button (click)="page(-1)" [disabled]="offset === 0">Previous</button>
+        <span>{{ total ? offset + 1 : 0 }}–{{ offset + items.length }} of {{ total }}</span>
+        <button (click)="page(1)" [disabled]="offset + 25 >= total">Next</button></div>
+    </section>
+    @if (selected; as lead) {
+      <section class="panel detail"><h2>Enquiry details</h2>
+        <p>ID {{ lead.id }}</p><p>{{ lead.created_at | date:'medium' }} · {{ lead.source_page }}</p>
+        <h3>{{ lead.full_name }}</h3><p>{{ lead.email }} · {{ lead.phone }}</p>
+        <p>Company {{ lead.company_name || 'Not provided' }}</p>
+        <p>{{ lead.project_type }} · {{ lead.services.join(', ') }}</p>
+        <p>{{ lead.budget }} · {{ lead.timeline }}</p>
+        <h3>Project description</h3><p class="pre">{{ lead.description }}</p>
+        <h3>Problem</h3><p class="pre">{{ lead.problem }}</p>
+        <p>Reference {{ lead.reference_url || 'Not provided' }}</p>
+        <form (ngSubmit)="save()">
+          <label>Status <select name="status" [(ngModel)]="status">
+            @for (s of statuses; track s) { <option [value]="s">{{ label(s) }}</option> }
+          </select></label>
+          <label>Internal note <textarea name="note" [(ngModel)]="note" maxlength="5000"></textarea></label>
+          <button [disabled]="busy">Save changes</button>
+        </form>
+        <h3>Notes</h3>
+        @for (n of lead.notes || []; track n.id) { <p class="pre">{{ n.text }} · {{ n.created_at | date:'medium' }}</p> }
+        <h3>Status history</h3>
+        @for (h of lead.history || []; track $index) { <p>{{ h.old_status || 'Created' }} → {{ h.new_status }} · {{ h.created_at | date:'medium' }}</p> }
+        <h3>Email delivery</h3>
+        @for (n of lead.notifications || []; track n.kind) { <p>{{ n.kind }} · {{ n.status }} · {{ n.attempts }} attempts {{ n.last_error || '' }}</p> }
+        <div class="toolbar"><button class="danger" (click)="remove()">Delete enquiry</button>
+          <button (click)="selected = null">Close details</button></div>
+      </section>
+    }
+  }
+</main>

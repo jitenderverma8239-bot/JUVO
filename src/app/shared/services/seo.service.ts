@@ -4,6 +4,8 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { filter } from 'rxjs';
 
+const SITE = 'https://juvos.store';
+
 @Injectable({ providedIn: 'root' })
 export class SeoService {
   private readonly router = inject(Router);
@@ -14,60 +16,60 @@ export class SeoService {
 
   init(): void {
     this.updatePageMetadata();
-    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => this.updatePageMetadata());
+    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe(() => this.updatePageMetadata());
   }
 
   private updatePageMetadata(): void {
     let route = this.route;
     while (route.firstChild) route = route.firstChild;
-
-    const pageTitle = route.snapshot.title ?? 'JUVO | Digital Product Studio';
-    const description = route.snapshot.data['description'] ?? 'JUVO is an independent web design and development studio in India.';
-    const origin = this.document.defaultView?.location.origin ?? '';
-    const pathname = this.router.url.split(/[?#]/, 1)[0] || '/';
-    const canonicalUrl = `${origin}${pathname}`;
-
+    const pageTitle = route.snapshot.title ?? 'JUVOS | Digital Product Studio';
+    const description = route.snapshot.data['description'] ?? 'JUVOS is an independent digital product studio in India.';
+    const path = (this.router.url.split(/[?#]/, 1)[0] || '/').replace(/\/$/, '') || '/';
+    const url = SITE + (path === '/' ? '/' : path);
+    const image = SITE + '/assets/images/brand/juvo-logo.png';
     this.title.setTitle(pageTitle);
+    this.meta.updateTag({ name: 'robots', content: route.snapshot.data['noindex'] ? 'noindex, follow' : 'index, follow' });
     this.meta.updateTag({ name: 'description', content: description });
-    this.meta.updateTag({ property: 'og:title', content: pageTitle });
-    this.meta.updateTag({ property: 'og:description', content: description });
-    this.meta.updateTag({ property: 'og:type', content: 'website' });
-    this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
-    this.meta.updateTag({ property: 'og:site_name', content: 'JUVO' });
-    this.meta.updateTag({ property: 'og:image', content: `${origin}/images/smart.webp` });
-    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
-    this.meta.updateTag({ name: 'twitter:title', content: pageTitle });
-    this.meta.updateTag({ name: 'twitter:description', content: description });
-    this.meta.updateTag({ name: 'twitter:image', content: `${origin}/images/smart.webp` });
-
+    for (const [property, content] of Object.entries({
+      'og:title': pageTitle, 'og:description': description, 'og:type': 'website',
+      'og:url': url, 'og:site_name': 'JUVOS', 'og:image': image
+    })) this.meta.updateTag({ property, content });
+    for (const [name, content] of Object.entries({
+      'twitter:card': 'summary_large_image', 'twitter:title': pageTitle,
+      'twitter:description': description, 'twitter:image': image
+    })) this.meta.updateTag({ name, content });
     let canonical = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = this.document.createElement('link');
       canonical.rel = 'canonical';
       this.document.head.appendChild(canonical);
     }
-    canonical.href = canonicalUrl;
-
-    this.updateOrganizationSchema(origin);
-  }
-
-  private updateOrganizationSchema(origin: string): void {
-    let schema = this.document.getElementById('juvo-organization-schema') as HTMLScriptElement | null;
+    canonical.href = url;
+    const orgId = SITE + '/#organization';
+    const graph: object[] = [
+      { '@type': 'Organization', '@id': orgId, name: 'JUVOS', url: SITE + '/',
+        logo: { '@id': SITE + '/assets/images/brand/juvo-logo.png#image' }, description: 'Independent digital product studio in India.' },
+      { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'JUVOS',
+        alternateName: 'JUVOS Digital Product Studio', description: 'The Digital Product Studio', publisher: { '@id': orgId } },
+    ];
+    graph.push({ '@type': 'ImageObject', '@id': SITE + '/assets/images/brand/juvo-logo.png#image', contentUrl: SITE + '/assets/images/brand/juvo-logo.png', width: 128, height: 128, caption: 'JUVOS logo' });
+    graph.push({ '@type': 'WebPage', '@id': url + '#webpage', url, name: pageTitle, description, isPartOf: { '@id': SITE + '/#website' } });
+    if (path !== '/') {
+      const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }];
+      crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: pageTitle.split(' | ')[0], item: url });
+      graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs });
+    }
+    let schema = this.document.getElementById('juvo-schema');
+    this.document.getElementById('juvo-organization-schema')?.remove();
     if (!schema) {
       schema = this.document.createElement('script');
-      schema.id = 'juvo-organization-schema';
-      schema.type = 'application/ld+json';
+      schema.id = 'juvo-schema';
+      schema.setAttribute('type', 'application/ld+json');
       this.document.head.appendChild(schema);
     }
-
-    schema.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'JUVO',
-      url: origin,
-      logo: `${origin}/icon/128x128.png`,
-      description: 'Independent web design and development studio in India.',
-      email: 'Jitenderverma8239@gmail.com',
-    });
+    schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   }
 }
+
+
+

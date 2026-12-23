@@ -1,0 +1,25 @@
+.studio-introduction { position: relative; }
+.studio-introduction > .page-shell {
+  position: relative;
+  padding-top: clamp(70px, 8vw, 125px);
+}
+.studio-connector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+}
+.ribbon-strokes {
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--connector-offset, 1);
+}
+.ribbon-shadow { stroke: rgb(50 70 25 / .18); stroke-width: 11; transform: translateY(5px); }
+.ribbon-edge { stroke: #759822; stroke-width: 7; }
+.ribbon-face { stroke: url(#studio-ribbon-color); stroke-width: 5; }
+.ribbon-highlight { stroke: rgb(243 255 172 / .8); stroke-width: 1.3; transform: translateY(-1px); }
+@media (max-width: 680px) {
+  .studio-introduction > .page-shell { padding-top: 75px; }
+}

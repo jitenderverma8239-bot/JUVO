@@ -1,2 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: Googlebot-Image
+Allow: /
+
+Sitemap: https://juvos.store/sitemap.xml

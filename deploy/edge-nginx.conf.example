@@ -1,0 +1,25 @@
+# Install at the public TLS edge. Replace certificate paths with your actual certificate.
+server {
+    listen 80;
+    server_name juvos.store www.juvos.store;
+    return 301 https://juvos.store$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name www.juvos.store;
+    ssl_certificate /etc/letsencrypt/live/juvos.store/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/juvos.store/privkey.pem;
+    return 301 https://juvos.store$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name juvos.store;
+    ssl_certificate /etc/letsencrypt/live/juvos.store/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/juvos.store/privkey.pem;
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+}

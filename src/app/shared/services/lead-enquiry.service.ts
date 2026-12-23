@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, timeout } from 'rxjs';
 
 export interface LeadEnquiry {
   submissionId: string;
@@ -31,6 +31,6 @@ export class LeadEnquiryService {
   private readonly http = inject(HttpClient);
 
   submit(enquiry: LeadEnquiry): Observable<LeadSubmissionResponse> {
-    return this.http.post<LeadSubmissionResponse>('/api/leads', enquiry);
+    return this.http.post<LeadSubmissionResponse>('/api/enquiries', { ...enquiry, sourcePage: '/start-a-project' }).pipe(timeout(20000));
   }
 }

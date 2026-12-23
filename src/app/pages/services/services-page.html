@@ -7,6 +7,8 @@
     </div>
   </section>
 
+  <app-services />
+
   <section id="service-options" class="service-options-section section-pad">
     <div class="page-shell">
       <div class="service-page-heading"><div><p class="eyebrow">Ways to work with us</p><h2>Choose your starting point.</h2></div><p>Every project is shaped around your goals, audience and next stage of growth.</p></div>
@@ -21,7 +23,7 @@
                 <li><span aria-hidden="true">✓</span>{{ feature }}</li>
               }
             </ul>
-            <div class="offer-card-bottom"><div><span class="price-caption">Starting at</span><p class="offer-price">{{ service.price }}<span> INR</span></p><span class="offer-timeline">{{ service.timeline }}</span></div><a class="offer-cta" [href]="whatsapp.chatUrl('Hi JUVO, I’m interested in ' + service.name + '. Please share the next steps.')" target="_blank" rel="noopener noreferrer">Get started <span aria-hidden="true">↗</span></a></div>
+            <div class="offer-card-bottom"><div><span class="price-caption">Starting at</span><p class="offer-price">{{ service.price }}<span> INR</span></p><span class="offer-timeline">{{ service.timeline }}</span></div><a class="offer-cta" [href]="whatsapp.chatUrl('Hi JUVOS, I’m interested in ' + service.name + '. Please share the next steps.')" target="_blank" rel="noopener noreferrer">Get started <span aria-hidden="true">↗</span></a></div>
           </article>
         }
       </div>
@@ -30,6 +32,6 @@
   </section>
 
   <section class="services-page-contact">
-    <div class="page-shell services-contact-inner"><div><p class="eyebrow">Not sure what fits?</p><h2>Let’s figure it out<br>together.</h2></div><a class="button button-dark" [href]="whatsapp.chatUrl('Hi JUVO, I’m not sure which service I need. Could you help me figure it out?')" target="_blank" rel="noopener noreferrer">Tell us what you need <span aria-hidden="true">↗</span></a></div>
+    <div class="page-shell services-contact-inner"><div><p class="eyebrow">Not sure what fits?</p><h2>Let’s figure it out<br>together.</h2></div><a class="button button-dark" [href]="whatsapp.chatUrl('Hi JUVOS, I’m not sure which service I need. Could you help me figure it out?')" target="_blank" rel="noopener noreferrer">Tell us what you need <span aria-hidden="true">↗</span></a></div>
   </section>
 </main>

@@ -1,0 +1,45 @@
+<div class="preview-stage" [class.preview-floating]="floating()" [class.preview-compact]="compact()" [class.preview-finance]="kind() === 'finance'" [class.preview-learning]="kind() === 'learning'" aria-hidden="true">
+  @for (layer of layers; track layer) {
+    <div class="preview-screen" [class.preview-left]="layer === 'left'" [class.preview-right]="layer === 'right'" [class.preview-center]="layer === 'center'">
+      <div class="preview-bar"><i></i><i></i><i></i><span></span></div>
+      <div class="preview-screen-body">
+        @switch (kind()) {
+          @case ('workspace') {
+            @if (layer === 'center') {
+              <div class="preview-image-screen">
+                <img src="/images/juvos-studio-brand.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
+              </div>
+            } @else if (layer === 'left') {
+              <div class="preview-studio-mobile">
+                <img src="/images/web-studio.avif" width="416" height="740" alt="" loading="lazy" decoding="async">
+              </div>
+            } @else {
+              <div class="preview-mini-web">
+                <small>JUVOS / STUDIO</small><strong>Digital product studio</strong>
+                <img src="/images/juvos-studio-brand.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
+              </div>
+            }
+          }
+          @case ('finance') {
+            @if (layer === 'center') {
+              <div class="preview-image-screen">
+                <img src="/images/tracker.webp" width="1180" height="982" alt="" loading="lazy" decoding="async">
+              </div>
+            } @else {
+              <div class="preview-dashboard">
+                <small>YOUR MONEY</small><strong>₹24,680</strong>
+                <div class="preview-chart"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+              </div>
+            }
+          }
+          @case ('learning') {
+            <div class="preview-learning-content">
+              <small>LEARNING</small><strong>Explore courses</strong>
+              <img src="/images/learn.jpg" width="990" height="557" alt="" loading="lazy" decoding="async">
+            </div>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>

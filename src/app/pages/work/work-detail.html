@@ -1,0 +1,19 @@
+<main class="detail-page">
+  <div class="page-shell">
+    <a class="detail-back" routerLink="/work">← All work</a>
+    @if (project(); as item) {
+      <p class="detail-category">{{ item.category }} · Studio concept</p>
+      <h1>{{ item.title }}</h1>
+      <p class="detail-description">{{ item.description }}</p>
+      <div class="detail-preview"><app-product-preview [kind]="item.kind" /></div>
+      <section class="detail-about">
+        <h2>About the project</h2>
+        <p>{{ item.detail }}</p>
+        <a routerLink="/start-a-project">Start a project ↗</a>
+      </section>
+    } @else {
+      <h1>Project not found</h1>
+      <p>Explore the portfolio to find an available project.</p>
+    }
+  </div>
+</main>

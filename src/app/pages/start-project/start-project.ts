@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -34,6 +34,7 @@ function createSubmissionId(): string {
   templateUrl: './start-project.html',
 })
 export class StartProject {
+  private readonly changeDetector = inject(ChangeDetectorRef);
   constructor(
     private readonly enquiries: LeadEnquiryService,
     readonly whatsapp: WhatsAppService,
@@ -45,6 +46,7 @@ export class StartProject {
   readonly timelines = ['Immediately', 'Within 2 Weeks', 'Within 1 Month', 'Just Exploring'];
   readonly stepTitles = ['Your details', 'Project details', 'Budget & timeline', 'Tell us more'];
   readonly form = new FormGroup({
+    website: new FormControl('', { nonNullable: true }),
     fullName: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(120)] }),
     companyName: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(160)] }),
     email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email, Validators.maxLength(254)] }),
@@ -123,9 +125,13 @@ export class StartProject {
     const enquiry: LeadEnquiry = { ...value, submissionId: this.submissionId };
     this.submitError = '';
     this.isSubmitting = true;
-    this.enquiries.submit(enquiry).pipe(finalize(() => { this.isSubmitting = false; })).subscribe({
+    this.enquiries.submit(enquiry).pipe(finalize(() => { this.isSubmitting = false; this.changeDetector.markForCheck(); })).subscribe({
       next: (result) => { this.emailNotificationSent = result.emailSent; this.submitted = true; },
-      error: () => { this.submitError = 'We could not save your enquiry just now. Please try again in a moment, or email us if the problem continues.'; },
+      error: (error) => {
+        this.submitError = error.status === 429
+          ? 'Too many attempts. Please wait before trying again.'
+          : 'We could not confirm your submission. Please try again in a moment.';
+      },
     });
   }
 }

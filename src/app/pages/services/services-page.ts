@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { WhatsAppService } from '../../shared/services/whatsapp.service';
+import { Services } from './services';
 
 @Component({
-  imports: [],
+  imports: [Services],
   selector: 'app-services-page',
   templateUrl: './services-page.html',
 })

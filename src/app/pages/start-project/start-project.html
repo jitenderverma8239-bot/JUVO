@@ -8,7 +8,7 @@
         <a href="#project-enquiry" class="lead-primary-button">Start your project <span aria-hidden="true">↘</span></a>
         <p class="lead-response-note"><span aria-hidden="true">✳</span> A thoughtful first conversation. No pressure, no hard sell.</p>
       </div>
-      <aside class="lead-hero-aside" aria-label="JUVO services">
+      <aside class="lead-hero-aside" aria-label="JUVOS services">
         <span class="lead-aside-kicker">Good ideas deserve<br>a considered start.</span>
         <div class="lead-service-tags">
           <span>Website Development</span>
@@ -38,11 +38,11 @@
             <p class="lead-step-kicker">Enquiry received</p>
             <h2>Thanks for starting<br>the conversation.</h2>
             @if (emailNotificationSent) {
-              <p>Your project details have been saved and emailed to the JUVO team. We’ll get in touch using the contact information you shared.</p>
+              <p>Your project details have been saved and emailed to the JUVOS team. We’ll get in touch using the contact information you shared.</p>
             } @else {
-              <p>Your project details have been saved. Email notifications are not configured yet, so please email us directly if you need a quick reply.</p>
+              <p>Your project details have been saved. The team can review your enquiry and follow up using your contact details.</p>
             }
-            <a class="lead-primary-button" [href]="whatsapp.chatUrl('Hi JUVO, I just submitted a project enquiry through your website. I’d like to chat about the next steps.')" target="_blank" rel="noopener noreferrer">Chat with JUVO on WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="lead-primary-button" [href]="whatsapp.chatUrl('Hi JUVOS, I just submitted a project enquiry through your website. I’d like to chat about the next steps.')" target="_blank" rel="noopener noreferrer">Chat with JUVOS on WhatsApp <span aria-hidden="true">↗</span></a>
           </section>
         } @else {
           <div class="lead-card-heading">
@@ -57,8 +57,10 @@
               </li>
             }
           </ol>
+          <div class="lead-progress-track" aria-hidden="true"><span [style.width.%]="(currentStep + 1) * 25"></span></div>
 
           <form [formGroup]="form" (ngSubmit)="submitProject()" novalidate>
+            <div hidden aria-hidden="true"><label>Website <input formControlName="website" tabindex="-1" autocomplete="off"></label></div>
             @if (currentStep === 0) {
               <div class="lead-fields-grid">
                 <label class="lead-field" for="lead-full-name">Full name <span>*</span><input id="lead-full-name" type="text" autocomplete="name" formControlName="fullName" placeholder="Your name" [class.invalid]="fieldInvalid('fullName')" [attr.aria-invalid]="fieldInvalid('fullName')"><small class="lead-field-error">{{ fieldInvalid('fullName') ? 'Please enter your name.' : '' }}</small></label>
@@ -95,7 +97,7 @@
                 <label class="lead-field" for="lead-description">Tell us about your project <span>*</span><textarea id="lead-description" rows="3" maxlength="3000" formControlName="projectDescription" placeholder="What are you hoping to create? A few sentences is a great start." [class.invalid]="fieldInvalid('projectDescription')" [attr.aria-invalid]="fieldInvalid('projectDescription')"></textarea><small class="lead-field-error">{{ fieldInvalid('projectDescription') ? (form.controls.projectDescription.hasError('minlength') ? 'Please add a little more detail (at least 20 characters).' : 'Please tell us about your project.') : '' }}</small></label>
                 <label class="lead-field" for="lead-problem">What problem are you trying to solve? <span>*</span><textarea id="lead-problem" rows="3" maxlength="2000" formControlName="problemToSolve" placeholder="What should be easier or better for your customers?" [class.invalid]="fieldInvalid('problemToSolve')" [attr.aria-invalid]="fieldInvalid('problemToSolve')"></textarea><small class="lead-field-error">{{ fieldInvalid('problemToSolve') ? (form.controls.problemToSolve.hasError('minlength') ? 'Please add a little more detail (at least 15 characters).' : 'Tell us what you want to improve.') : '' }}</small></label>
                 <label class="lead-field" for="lead-reference">Reference website <small>(optional)</small><input id="lead-reference" type="url" inputmode="url" formControlName="referenceUrl" placeholder="https://example.com" [class.invalid]="fieldInvalid('referenceUrl')" [attr.aria-invalid]="fieldInvalid('referenceUrl')"><small class="lead-field-error">{{ fieldInvalid('referenceUrl') ? 'Enter a full website URL starting with https://.' : '' }}</small></label>
-                <label class="lead-consent"><input type="checkbox" formControlName="consentToContact"><span>I agree JUVO may use these details to respond to this project enquiry. <b>*</b></span></label>
+                <label class="lead-consent"><input type="checkbox" formControlName="consentToContact"><span>I agree JUVOS may use these details to respond to this project enquiry. <b>*</b></span></label>
                 @if (fieldInvalid('consentToContact')) { <small class="lead-field-error">Please agree before submitting your enquiry.</small> }
               </div>
             }
@@ -115,7 +117,7 @@
 
   <section class="lead-why-section">
     <div class="lead-shell">
-      <div class="lead-section-heading"><p class="lead-eyebrow"><span></span> Why work with JUVO?</p><h2>Good work starts<br>with <em>good people.</em></h2><p>Thoughtful partnership, clear decisions and digital work made to serve real business goals.</p></div>
+      <div class="lead-section-heading"><p class="lead-eyebrow"><span></span> Why work with JUVOS?</p><h2>Good work starts<br>with <em>good people.</em></h2><p>Thoughtful partnership, clear decisions and digital work made to serve real business goals.</p></div>
       <div class="lead-why-grid">
         <article><span>01</span><h3>Modern design</h3><p>A distinct, considered visual identity built around your audience.</p></article>
         <article><span>02</span><h3>Responsive development</h3><p>Careful layouts that work well across phones, tablets and desktops.</p></article>

@@ -1,30 +1,41 @@
-<main id="home" class="site-hero">
-  <div class="hero-grid page-shell">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="status-dot"></span> Independent digital studio · India & everywhere</p>
-      <h1>We make the web work <span>harder.</span></h1>
-      <p class="hero-intro">JUVO is an independent web design and development studio in India. We build business websites, online stores and landing pages for brands ready to grow.</p>
-      <div class="hero-actions">
-        <a routerLink="/start-a-project" class="button button-dark">Start a project <span aria-hidden="true">↗</span></a>
-        <a href="#work" class="text-link">Explore our work <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-proof"><span class="proof-mark" aria-hidden="true">✳</span><p>Small team. Senior craft.<br><strong>Built around your goals.</strong></p></div>
+<div class="hero-scroll-scene">
+  <main id="home" class="reference-hero">
+    <div class="reference-heading">
+      <p class="reference-kicker"><span></span> Independent digital product studio</p>
+      <h1 aria-label="From Idea to Launch, Website or App.">
+        <span class="heading-line" aria-hidden="true">{{ typing() ? headingText.slice(0, 9).slice(0, typedCount()) : 'From Idea' }}</span>
+        <span class="heading-line" aria-hidden="true">{{ typing() ? (typedCount() > 10 ? headingText.slice(10, 13).slice(0, typedCount() - 10) : '') : 'to ' }}<span class="heading-accent">{{ !typing() ? 'Launch.' : cycling() ? currentWord() : typedCount() > 13 ? headingText.slice(13, typedCount()) : '' }}</span></span>
+      </h1>
     </div>
-    <div class="hero-visual">
-      <div class="website-showcase" role="img" aria-label="A responsive website concept for a creative workspace, shown in a browser preview">
-        <div class="showcase-browser" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-address">northstar.studio · concept</span><span class="browser-arrow">↗</span></div>
-        <div class="showcase-site" aria-hidden="true">
-          <div class="showcase-nav"><strong>NORTH<span> / STUDIO</span></strong><div><span>Spaces</span><span>Our story</span><span>Journal</span></div><b>VISIT US <span>↗</span></b></div>
-          <div class="showcase-page">
-            <div class="showcase-copy"><span class="showcase-kicker">A PLACE TO THINK DIFFERENTLY</span><h2>Room for<br>what’s next.</h2><p>Thoughtful spaces for teams to meet, make and move forward.</p><span class="showcase-link">Explore the space <b>↗</b></span></div>
-            <div class="showcase-photo"><img src="/images/smart.webp" width="1600" height="1067" fetchpriority="high" decoding="async" alt="" /></div>
+    <div class="reference-strip" [class.is-entering]="galleryStarted()" aria-label="JUVOS design gallery" #strip>
+      <div class="reference-strip-track" #stripTrack>
+        @for (copy of [0, 1]; track copy) {
+          <div class="reference-strip-group" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+            <div class="strip-card strip-photo"><img src="/images/web-studio.avif" [alt]="copy === 0 ? 'Web studio workspace' : ''" width="416" height="740" decoding="async"></div>
+            <div class="strip-card strip-spaces">
+              <span>STUDIO / 01</span><strong>Spaces for<br>living.</strong><i></i><small>Explore collection ↗</small>
+            </div>
+            <div class="strip-card strip-pulse">
+              <span>PRODUCT DESIGN</span><strong>Pulse.</strong><div class="strip-bars"><i></i><i></i><i></i><i></i><i></i></div><small>Overview / 24h</small>
+            </div>
+            <div class="strip-card strip-design">
+              <span>JUVOS / WEB</span><strong>Design<br>in motion.</strong><i></i><small>Explore project ↗</small>
+            </div>
+            <div class="strip-card strip-photo"><img src="/images/juvos-studio-brand.webp" [alt]="copy === 0 ? 'JUVOS Studio digital product presentation' : ''" width="1672" height="941" decoding="async"></div>
+            <div class="strip-card strip-photo"><img src="/images/ai-product-design.webp" [alt]="copy === 0 ? 'AI product technology' : ''" width="1920" height="1020" decoding="async"></div>
+            <div class="strip-card strip-flow">
+              <span>APP / 02</span><strong>Flow.</strong><i></i><small>Product interface ↗</small>
+            </div>
           </div>
-          <div class="showcase-footer"><span>WORK, WITH MORE ROOM TO GROW</span><span>INDEPENDENTLY MINDED · OPEN TO ALL</span></div>
-        </div>
+        }
       </div>
-      <div class="showcase-float" aria-hidden="true"><span>CONCEPT / 01 · DIGITAL EXPERIENCE</span><strong>Designed around<br>real people.</strong></div>
-      <span class="hero-stamp" aria-hidden="true">JUVO<br><span>WEB STUDIO</span></span>
     </div>
-  </div>
-  <div class="hero-bottom page-shell"><span>Thoughtful by design. Built to perform.</span><a href="#services">Scroll to explore <span aria-hidden="true">↓</span></a></div>
-</main>
+    <div class="reference-hero-bottom">
+      <p>We design and build websites, online stores and digital products. From the first idea to launch, every detail has a purpose.</p>
+      <div class="reference-actions">
+        <a routerLink="/start-a-project" class="reference-cta">Start a project <span aria-hidden="true">↗</span></a>
+        <a routerLink="/" fragment="work" class="reference-work-link">View our work <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </main>
+</div>
