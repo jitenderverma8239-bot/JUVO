@@ -25,6 +25,9 @@
 .pendulum {
   transform: rotate(var(--swing-angle, 0deg));
   transform-origin: 50% 0;
+  opacity: var(--founder-opacity, 1);
+  visibility: var(--founder-visibility, visible);
+  transition: opacity .5s ease;
   will-change: transform;
 }
 .founder-handle {
@@ -92,5 +95,5 @@
   .hanger-anchor { width: min(58vw, 240px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pendulum { will-change: auto; }
+  .pendulum { will-change: auto; transition: none; }
 }

@@ -1,4 +1,12 @@
-.studio-introduction { position: relative; }
+.studio-introduction {
+  position: relative;
+  --founder-opacity: 0;
+  --founder-visibility: hidden;
+}
+.studio-introduction.is-card-revealed {
+  --founder-opacity: 1;
+  --founder-visibility: visible;
+}
 .studio-introduction > .page-shell {
   position: relative;
   padding-top: clamp(70px, 8vw, 125px);

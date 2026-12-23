@@ -13,6 +13,7 @@ export class About implements AfterViewInit, OnDestroy {
   @ViewChild('connector') private connector?: ElementRef<SVGSVGElement>;
   private resize?: ResizeObserver;
   private processProgress = 0;
+  private cardRevealed = false;
 
   private readonly updateReveal = () => {
     const section = this.section?.nativeElement;
@@ -23,6 +24,12 @@ export class About implements AfterViewInit, OnDestroy {
       : Math.max(0, Math.min(1, (window.innerHeight * .72 - top) / Math.max(1, window.innerHeight * .45)));
     svg.style.setProperty('--connector-offset', String(1 - progress));
     svg.style.opacity = progress > 0 ? '1' : '0';
+    const revealed = progress >= 1;
+    if (revealed !== this.cardRevealed) {
+      this.cardRevealed = revealed;
+      section.classList.toggle('is-card-revealed', revealed);
+      if (revealed) section.dispatchEvent(new Event('founder-card-reveal'));
+    }
   };
 
   private readonly onProcessProgress = (event: Event) => {

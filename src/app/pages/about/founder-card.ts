@@ -8,7 +8,7 @@ import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild } fr
 export class FounderCard implements AfterViewInit, OnDestroy {
   @ViewChild('anchor') private anchor?: ElementRef<HTMLElement>;
   @ViewChild('pendulum') private pendulum?: ElementRef<HTMLElement>;
-  private observer?: IntersectionObserver;
+  private section?: Element;
   private frame = 0;
   private angle = 0;
   private velocity = 0;
@@ -24,21 +24,17 @@ export class FounderCard implements AfterViewInit, OnDestroy {
 
   constructor(private readonly zone: NgZone) {}
 
+  private readonly onReveal = () => {
+    if (this.reduced?.matches || this.dragging) return;
+    this.angle = 12;
+    this.velocity = -12;
+    this.animate();
+  };
+
   ngAfterViewInit(): void {
-    if (!this.anchor || this.reduced?.matches) return;
+    this.section = this.anchor?.nativeElement.closest('.studio-introduction') ?? undefined;
     this.zone.runOutsideAngular(() => {
-      if (!('IntersectionObserver' in window)) return;
-      this.observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          this.observer?.disconnect();
-          if (!this.dragging) {
-            this.angle = 12;
-            this.velocity = -12;
-            this.animate();
-          }
-        }
-      }, { threshold: .35 });
-      this.observer.observe(this.anchor!.nativeElement);
+      this.section?.addEventListener('founder-card-reveal', this.onReveal);
     });
   }
 
@@ -126,7 +122,7 @@ export class FounderCard implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.observer?.disconnect();
+    this.section?.removeEventListener('founder-card-reveal', this.onReveal);
     window.cancelAnimationFrame(this.frame);
   }
 }
