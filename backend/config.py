@@ -14,12 +14,21 @@ class Settings(BaseSettings):
     mail_from: str = ""
     lead_notification_email: str = ""
     lead_notification_cc: str = ""
+    fast2sms_api_key: SecretStr = SecretStr("")
+    fast2sms_sender_id: str = ""
+    fast2sms_message_id: str = ""
     trust_proxy: bool = False
     captcha_secret: SecretStr = SecretStr("")
 
     @property
     def origins(self):
         return [v.strip().rstrip("/") for v in self.allowed_origins.split(",") if v.strip()]
+
+    @property
+    def sms_ready(self):
+        return bool(self.fast2sms_api_key.get_secret_value().strip()
+                    and self.fast2sms_sender_id.strip()
+                    and self.fast2sms_message_id.strip())
 
     def check(self):
         if not self.database_url:

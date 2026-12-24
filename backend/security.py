@@ -1,7 +1,7 @@
 import hashlib
 import hmac
 import time
-from datetime import timedelta
+from datetime import timedelta, timezone
 from uuid import uuid4
 import jwt
 from fastapi import Depends, HTTPException, Request
@@ -59,7 +59,11 @@ def current_admin(credentials: HTTPAuthorizationCredentials | None = Depends(bea
                             algorithms=["HS256"], issuer=cfg.jwt_issuer,
                             options={"require": ["sub", "jti", "exp", "iat", "iss"]})
         session = db.get(AdminSession, claims["jti"])
-        if not session or session.revoked or str(session.admin_id) != claims["sub"]:
+        expires_at = session.expires_at if session else None
+        if expires_at and expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+        if (not session or session.revoked or not expires_at or expires_at <= now()
+                or str(session.admin_id) != claims["sub"]):
             raise error
         admin = db.get(Admin, session.admin_id)
         if not admin or not admin.active:

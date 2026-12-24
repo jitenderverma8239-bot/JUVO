@@ -1,5 +1,6 @@
 import hashlib
 import json
+import logging
 from datetime import date, datetime, time, timedelta, timezone
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
@@ -8,13 +9,16 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from .db import get_db
+from .config import settings
 from .models import Admin, EmailAttempt, Enquiry, Note, Notification, StatusHistory
 from .schemas import EnquiryCreate, Login, Status, Submission, Update
 from .security import current_admin, issue_token, rate_limit, verify_password, passwords
+from .sms import indian_mobile_number
 import csv
 import io
 
 router = APIRouter()
+log = logging.getLogger("juvos.api")
 
 
 def fingerprint(data):
@@ -48,7 +52,18 @@ def create_enquiry(data: EnquiryCreate, request: Request, response: Response,
     try:
         db.flush()
         db.add(StatusHistory(enquiry_id=lead.id, old_status=None, new_status="new"))
-        db.add_all([Notification(enquiry_id=lead.id, kind="admin"), Notification(enquiry_id=lead.id, kind="client")])
+        notifications = [Notification(enquiry_id=lead.id, kind="admin"),
+                         Notification(enquiry_id=lead.id, kind="client")]
+        if settings().sms_ready:
+            if indian_mobile_number(lead.phone):
+                notifications.append(Notification(enquiry_id=lead.id, kind="sms"))
+            else:
+                log.info("SMS not queued request_id=%s reason=unsupported_phone_format",
+                         getattr(request.state, "request_id", "unavailable"))
+        else:
+            log.info("SMS not queued request_id=%s reason=fast2sms_dlt_configuration_incomplete",
+                     getattr(request.state, "request_id", "unavailable"))
+        db.add_all(notifications)
         db.commit()
     except IntegrityError:
         db.rollback()
@@ -131,6 +146,8 @@ def list_enquiries(q: str | None = Query(None, max_length=120), status: Status |
 @router.get("/api/admin/enquiries/export")
 def export(q: str | None = Query(None, max_length=120), status: Status | None = None,
            date_from: date | None = None, date_to: date | None = None, _=Depends(current_admin)):
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(422, "Invalid date range.")
     query = filtered(q, status, date_from, date_to).order_by(Enquiry.created_at.desc())
     def safe(value):
         s = str(value if value is not None else "")

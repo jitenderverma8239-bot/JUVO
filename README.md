@@ -44,7 +44,13 @@ Public submissions use a UUID submissionId for retry protection. Reusing it with
 
 ## Email
 
-Set RESEND_API_KEY, MAIL_FROM and LEAD_NOTIFICATION_EMAIL in the private environment. MAIL_FROM must use a domain verified with Resend. LEAD_NOTIFICATION_CC accepts optional comma-separated addresses. The API saves the enquiry and two notification jobs in one transaction and responds immediately. The separate worker polls every second and retries failed jobs with backoff. Start the worker to send emails. Delivery logs appear in the admin detail view. A sent status means provider acceptance, and inbox receipt must be verified separately. Without credentials jobs remain queued for retry.
+Set RESEND_API_KEY, MAIL_FROM and LEAD_NOTIFICATION_EMAIL in the private environment. MAIL_FROM must use a domain verified with Resend. LEAD_NOTIFICATION_CC accepts optional comma-separated addresses. The API saves the enquiry and two notification jobs in one transaction and responds immediately. The separate worker polls every second and retries failed jobs with backoff. Start the worker to send emails. The customer confirmation embeds the JUVO PNG as a Resend inline CID attachment, so it does not depend on the website's public image URL. Delivery logs appear in the admin detail view. A sent status means provider acceptance, and inbox receipt must be verified separately. Without credentials jobs remain queued for retry.
+
+## Customer SMS
+
+Fast2SMS uses the existing notification worker. Set `FAST2SMS_API_KEY`, an approved `FAST2SMS_SENDER_ID`, and the Fast2SMS `FAST2SMS_MESSAGE_ID` for the approved content template. The API key alone does not enable SMS jobs. The customer enquiry is acknowledged with this DLT template (the name is its only variable): `Hi {#var#}, we received your JUVO project enquiry. Our team will review your requirements and contact you. Thank you.` Register and approve that content with Fast2SMS first, then use its short Message ID from the content template card (not the long DLT Template ID). The service sends the `dlt` route to the saved Indian mobile number and records Fast2SMS's request ID in the existing notification tracking.
+
+SMS jobs are created only when all three configuration values exist and the submitted number can be normalized to an Indian ten-digit mobile number. No API key, phone number, or message content is written to application logs. Fast2SMS acceptance means the request was accepted, not confirmed delivered; final delivery is available in Fast2SMS. Avoid manually replaying uncertain sends because Fast2SMS's send API does not provide the same idempotency protection as Resend.
 
 ## Ubuntu EC2 deployment
 
@@ -67,6 +73,8 @@ For legacy SQLite data, back it up first. The optional `python -m backend.cli im
 ## Verification
 
 Run `python -m unittest backend.test_app` from the project root for isolated API tests and `npm run build` from `frontend/` for the frontend build. Tests use temporary SQLite storage and mocked email transport. PostgreSQL migration, actual provider delivery, TLS and browser end-to-end checks require the deployment environment. See TESTING.md for current results.
+
+The GitHub Actions backend job also runs these API tests, checks the Python dependency advisory database with `pip-audit`, compiles the backend and lists Alembic history. Review [BACKEND-AUDIT.md](BACKEND-AUDIT.md) for the repository audit, remaining deployment risks, and rollback guidance. Request responses include an `X-Request-ID` correlation header; API access logs record the request ID, route template, method, status and duration without logging request bodies.
 
 ## Database schema
 
