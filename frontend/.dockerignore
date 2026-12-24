@@ -1,0 +1,14 @@
+node_modules
+dist
+.angular
+.git
+.vscode
+.idea
+coverage
+*.log
+.env
+.env.*
+__pycache__
+*.py[cod]
+.venv
+data

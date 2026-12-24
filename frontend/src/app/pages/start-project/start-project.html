@@ -102,7 +102,12 @@
               </div>
             }
 
-            @if (submitError) { <p class="lead-submit-error" role="alert">{{ submitError }}</p> }
+            @if (submitError) {
+              <div class="lead-submit-error" role="alert">
+                <p>{{ submitError }}</p>
+                <a [href]="whatsapp.chatUrl('Hello JUVOS, I would like to discuss a project.')" target="_blank" rel="noopener noreferrer">Contact us on WhatsApp ↗</a>
+              </div>
+            }
             <div class="lead-form-actions">
               @if (currentStep > 0) { <button type="button" class="lead-back-button" (click)="previousStep()" [disabled]="isSubmitting"><span aria-hidden="true">←</span> Previous</button> }
               @if (currentStep < 3) { <button type="button" class="lead-next-button" (click)="nextStep()">Continue <span aria-hidden="true">→</span></button> }

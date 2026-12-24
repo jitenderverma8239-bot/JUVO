@@ -60,6 +60,7 @@ def process_notifications(enquiry_id: UUID | None = None, limit=10):
             row.attempts += 1
             row.lease_until = now() + timedelta(seconds=90)
             ids.append(row.id)
+    sent = failed = 0
     for notification_id in ids:
         with factory() as db:
             notification = db.get(Notification, notification_id)
@@ -82,7 +83,10 @@ def process_notifications(enquiry_id: UUID | None = None, limit=10):
             row.provider_id = provider_id
             row.status = "failed" if error else "sent"
             if error:
+                failed += 1
                 row.next_attempt_at = now() + timedelta(seconds=min(3600, 30 * 2 ** min(row.attempts - 1, 7)))
             else:
+                sent += 1
                 row.sent_at = now()
             db.add(EmailAttempt(notification_id=row.id, success=not error, error=error))
+    return {"sent": sent, "failed": failed}

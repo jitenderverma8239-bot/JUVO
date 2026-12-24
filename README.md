@@ -2,17 +2,24 @@
 
 Angular frontend and FastAPI enquiry service. PostgreSQL stores enquiries, administrator accounts and sessions, notes, status history, notification attempts and rate-limit counters. Alembic manages the schema.
 
+## Project layout
+
+- `frontend/` contains the Angular application, its build scripts and web Dockerfile.
+- `backend/` contains the Python API, email worker, migrations, requirements and API Dockerfile.
+- `docker-compose.yml` runs the web, API, worker, migrations and database from their respective folders.
+- The root `.env` supplies Compose environment values.
+
 ## Local setup
 
 Install Node.js 24, Python 3.12 and PostgreSQL 16, or use Docker Compose below.
 
-1. Run `npm ci`.
+1. Run `cd frontend`, then `npm ci`. Return to the project root for the Python steps.
 2. Create a Python virtual environment and install `pip install -r backend/requirements.txt`.
 3. Copy `.env.example` to `.env` and set DATABASE_URL to your local PostgreSQL connection string. Use a unique random JWT_SECRET_KEY of at least 32 characters. Set ALLOWED_ORIGINS to `http://localhost:4200` and TRUST_PROXY to false for direct local access.
-4. Run `alembic upgrade head`.
+4. Run `alembic -c backend/alembic.ini upgrade head` from the project root.
 5. Run `python -m backend.cli create-admin --email admin@example.com` and enter a password of 12–128 characters when prompted.
 6. Run `uvicorn backend.app:app --host 127.0.0.1 --port 3000` and `python -m backend.worker` in separate terminals.
-7. Run `npm start`. Visit http://localhost:4200/start-a-project or /admin. The development proxy forwards /api to port 3000.
+7. Run `npm start` from `frontend/`. Visit http://localhost:4200/start-a-project or /admin. The development proxy forwards /api to port 3000.
 
 The backend reads environment variables and optionally .env and .env.local. Keep those files private. Generate a secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
 
@@ -59,11 +66,11 @@ For legacy SQLite data, back it up first. The optional `python -m backend.cli im
 
 ## Verification
 
-Run `python -m unittest backend.test_app` for isolated API tests and `npm run build` for the frontend build. Tests use temporary SQLite storage and mocked email transport. PostgreSQL migration, actual provider delivery, TLS and browser end-to-end checks require the deployment environment. See TESTING.md for current results.
+Run `python -m unittest backend.test_app` from the project root for isolated API tests and `npm run build` from `frontend/` for the frontend build. Tests use temporary SQLite storage and mocked email transport. PostgreSQL migration, actual provider delivery, TLS and browser end-to-end checks require the deployment environment. See TESTING.md for current results.
 
 ## Database schema
 
-The initial Alembic revision in migrations/versions defines the complete schema.
+The initial Alembic revision in backend/migrations/versions defines the complete schema.
 
 | Table | Purpose |
 | --- | --- |

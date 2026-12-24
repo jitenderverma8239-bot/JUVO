@@ -128,9 +128,13 @@ export class StartProject {
     this.enquiries.submit(enquiry).pipe(finalize(() => { this.isSubmitting = false; this.changeDetector.markForCheck(); })).subscribe({
       next: (result) => { this.emailNotificationSent = result.emailSent; this.submitted = true; },
       error: (error) => {
-        this.submitError = error.status === 429
-          ? 'Too many attempts. Please wait before trying again.'
-          : 'We could not confirm your submission. Please try again in a moment.';
+        if (error.status === 429) {
+          this.submitError = 'Too many attempts. Please wait before trying again.';
+        } else if ([404, 502, 503, 504].includes(error.status)) {
+          this.submitError = 'Project submissions are temporarily unavailable. Your details are still here. Please try again later or contact us on WhatsApp.';
+        } else {
+          this.submitError = 'We could not confirm your submission. Your details are still here. Please try again or contact us on WhatsApp.';
+        }
       },
     });
   }

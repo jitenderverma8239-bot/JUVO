@@ -3,8 +3,8 @@
     <div class="reference-heading">
       <p class="reference-kicker"><span></span> Independent digital product studio</p>
       <h1 aria-label="From Idea to Launch, Website or App.">
-        <span class="heading-line" aria-hidden="true">{{ typing() ? headingText.slice(0, 9).slice(0, typedCount()) : 'From Idea' }}</span>
-        <span class="heading-line" aria-hidden="true">{{ typing() ? (typedCount() > 10 ? headingText.slice(10, 13).slice(0, typedCount() - 10) : '') : 'to ' }}<span class="heading-accent">{{ !typing() ? 'Launch.' : cycling() ? currentWord() : typedCount() > 13 ? headingText.slice(13, typedCount()) : '' }}</span></span>
+        <span class="heading-line" aria-hidden="true">From Idea</span>
+        <span class="heading-line" aria-hidden="true">to <span class="heading-accent">{{ currentWord() }}</span></span>
       </h1>
     </div>
     <div class="reference-strip" [class.is-entering]="galleryStarted()" aria-label="JUVOS design gallery" #strip>

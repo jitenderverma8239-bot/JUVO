@@ -86,13 +86,15 @@ export class Hero implements OnInit, AfterViewInit, OnDestroy {
   private beginTyping(): void {
     this.typingStarted = true;
     this.typing.set(true);
-    this.cycling.set(false);
-    this.typedCount.set(0);
+    this.cycling.set(true);
     this.wordIndex = 0;
     this.wordLength = this.words[0].length;
     this.deleting = false;
     this.currentWord.set(this.words[0]);
-    this.scheduleCharacter();
+    this.typingTimer = window.setTimeout(() => {
+      this.deleting = true;
+      this.advanceWord();
+    }, 3200);
   }
 
   private scheduleCharacter(): void {

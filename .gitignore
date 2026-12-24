@@ -2,6 +2,9 @@
 
 # Compiled output
 /dist
+/frontend/dist
+/frontend/node_modules
+/frontend/.angular
 /tmp
 /data/*.sqlite*
 /out-tsc
